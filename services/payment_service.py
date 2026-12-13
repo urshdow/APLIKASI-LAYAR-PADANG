@@ -31,7 +31,7 @@ class PaymentService:
             print("Pesanan belum selesai!")
             return False
         if any(p["order_id"] == order_id and p["status_pembayaran"] == "berhasil"
-               for p in data["payments"]):
+                for p in data["payments"]):
             print("Pesanan sudah dibayar!")
             return False
         if metode_pembayaran == "tunai" and jumlah_bayar < pesanan["total_harga"]:
@@ -44,12 +44,12 @@ class PaymentService:
         payment_id = data["next_ids"]["payments"]
         data["next_ids"]["payments"] += 1
         data["payments"].append({"id": payment_id, "order_id": order_id,
-                                 "metode_pembayaran": metode_pembayaran,
-                                 "jumlah_bayar": jumlah_bayar, "status_pembayaran": "berhasil"})
+                                "metode_pembayaran": metode_pembayaran,
+                                "jumlah_bayar": jumlah_bayar, "status_pembayaran": "berhasil"})
         self.db.sinkronkan_status_meja(data)
         self.db.simpan_data(data)
         hasil = {"total_tagihan": pesanan["total_harga"], "jumlah_bayar": jumlah_bayar,
-                 "kembalian": kembalian, "metode": metode_pembayaran}
+                "kembalian": kembalian, "metode": metode_pembayaran}
         print("Pembayaran berhasil!")
         return hasil
 
@@ -66,9 +66,9 @@ class PaymentService:
             user = users.get(order["user_id"]) if order else None
             if payment["status_pembayaran"] == "berhasil" and order and user:
                 rows.append((payment["id"], payment["order_id"],
-                             order.get("nama_pelanggan") or user["nama"],
-                             payment["metode_pembayaran"], payment["jumlah_bayar"],
-                             payment["status_pembayaran"], order["tanggal"], order["total_harga"]))
+                            order.get("nama_pelanggan") or user["nama"],
+                            payment["metode_pembayaran"], payment["jumlah_bayar"],
+                            payment["status_pembayaran"], order["tanggal"], order["total_harga"]))
         return sorted(rows, reverse=True, key=lambda row: row[0])
 
     def ambil_status_pembayaran(self, order_id):
@@ -119,6 +119,6 @@ class PaymentService:
         with open(path, "w", newline="", encoding="utf-8-sig") as file:
             writer = csv.writer(file)
             writer.writerow(["ID Pembayaran", "ID Pesanan", "Pembeli", "Metode",
-                             "Jumlah Bayar", "Status", "Tanggal", "Total Tagihan"])
+                            "Jumlah Bayar", "Status", "Tanggal", "Total Tagihan"])
             writer.writerows(rows)
         return path

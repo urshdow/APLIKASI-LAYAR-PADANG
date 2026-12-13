@@ -18,7 +18,7 @@ def tampilkan_keranjang(page, pengguna, keranjang):
         "Lanjut ke Checkout", icon=ft.Icons.ARROW_FORWARD,
         on_click=lambda e: page.navigate("/checkout"),
         style=ft.ButtonStyle(bgcolor=MARUN, color="#FFFFFF",
-                             shape=ft.RoundedRectangleBorder(radius=13), padding=15)
+                            shape=ft.RoundedRectangleBorder(radius=13), padding=15)
     )
 
     def rupiah(n):
@@ -37,7 +37,7 @@ def tampilkan_keranjang(page, pengguna, keranjang):
             jumlah_total += jumlah
             image_path = menu_service.ambil_gambar_menu(mid)
             image = ft.Image(src=image_path, width=82, height=72, fit=ft.BoxFit.COVER,
-                             border_radius=12) if image_path else ft.Icon(ft.Icons.RESTAURANT)
+                            border_radius=12) if image_path else ft.Icon(ft.Icons.RESTAURANT)
 
             def change(delta, menu_id=mid):
                 new_value = keranjang.get(menu_id, 0) + delta
@@ -60,12 +60,12 @@ def tampilkan_keranjang(page, pengguna, keranjang):
                     ], spacing=5, expand=True),
                     ft.Row([
                         ft.IconButton(ft.Icons.REMOVE_CIRCLE_OUTLINE,
-                                      on_click=lambda e, menu_id=mid: change(-1, menu_id),
-                                      icon_color=MARUN),
+                                    on_click=lambda e, menu_id=mid: change(-1, menu_id),
+                                    icon_color=MARUN),
                         ft.Text(str(jumlah), size=14, weight=ft.FontWeight.BOLD),
                         ft.IconButton(ft.Icons.ADD_CIRCLE_OUTLINE,
-                                      on_click=lambda e, menu_id=mid: change(1, menu_id),
-                                      icon_color=MARUN)
+                                    on_click=lambda e, menu_id=mid: change(1, menu_id),
+                                    icon_color=MARUN)
                     ], spacing=0)
                 ], spacing=10)
             ))

@@ -20,9 +20,9 @@ def tampilkan_beranda_penjual(page, pengguna, logout):
             border=ft.Border.all(1, "#E8DED3"),
             content=ft.Column([
                 ft.Container(width=58, height=58, border_radius=16,
-                             alignment=ft.Alignment.CENTER, bgcolor="#FFFDFC",
-                             border=ft.Border.all(1, "#E8DED3"),
-                             content=ft.Icon(icon, color=MARUN, size=27)),
+                            alignment=ft.Alignment.CENTER, bgcolor="#FFFDFC",
+                            border=ft.Border.all(1, "#E8DED3"),
+                            content=ft.Icon(icon, color=MARUN, size=27)),
                 ft.Text(label, size=12, color=TEKS, text_align=ft.TextAlign.CENTER)
             ], horizontal_alignment=ft.CrossAxisAlignment.CENTER, spacing=7)
         )
@@ -40,16 +40,16 @@ def tampilkan_beranda_penjual(page, pengguna, logout):
             border=ft.Border.all(1, "#E8DED3"),
             content=ft.Row([
                 ft.Container(width=53, height=53, border_radius=13, bgcolor="#F2E9DF",
-                             alignment=ft.Alignment.CENTER,
-                             content=ft.Icon(ft.Icons.RESTAURANT, color=MARUN, size=25)),
+                            alignment=ft.Alignment.CENTER,
+                            content=ft.Icon(ft.Icons.RESTAURANT, color=MARUN, size=25)),
                 ft.Column([
                     ft.Row([
                         ft.Container(padding=ft.Padding.symmetric(horizontal=8, vertical=4),
-                                     border_radius=8, bgcolor="#F2EEE8",
-                                     content=ft.Text(f"ORD-{order_id:06d}", size=10, color=REDUP)),
+                                    border_radius=8, bgcolor="#F2EEE8",
+                                    content=ft.Text(f"ORD-{order_id:06d}", size=10, color=REDUP)),
                         ft.Container(padding=ft.Padding.symmetric(horizontal=8, vertical=4),
-                                     border_radius=8, bgcolor=warna_status,
-                                     content=ft.Text(f"Pesanan {status.title()}", size=10, color=teks_status))
+                                    border_radius=8, bgcolor=warna_status,
+                                    content=ft.Text(f"Pesanan {status.title()}", size=10, color=teks_status))
                     ], spacing=5),
                     ft.Text(nama, size=14, weight=ft.FontWeight.BOLD, color=TEKS),
                     ft.Text(ringkasan or f"Meja {meja} · Rp{total:,}".replace(",", "."),
@@ -80,8 +80,8 @@ def tampilkan_beranda_penjual(page, pengguna, logout):
                 border=ft.Border.all(1, "#E8DED3"),
                 content=ft.Row([
                     ft.Container(width=46, height=46, border_radius=13, bgcolor=MARUN,
-                                 alignment=ft.Alignment.CENTER,
-                                 content=ft.Icon(ft.Icons.STORE, color="#FFFFFF", size=23)),
+                                alignment=ft.Alignment.CENTER,
+                                content=ft.Icon(ft.Icons.STORE, color="#FFFFFF", size=23)),
                     ft.Column([
                         ft.Text("RM Padang", size=15, weight=ft.FontWeight.BOLD, color=TEKS),
                         ft.Row([
@@ -97,18 +97,18 @@ def tampilkan_beranda_penjual(page, pengguna, logout):
             ft.Row([
                 pintasan("Pesanan", ft.Icons.SET_MEAL, "/pesanan-masuk"),
                 pintasan("Menu", ft.Icons.MENU_BOOK, "/kelola-menu"),
-                    pintasan("Kasir", ft.Icons.POINT_OF_SALE, "/kasir"),
+                pintasan("Kasir", ft.Icons.POINT_OF_SALE, "/kasir"),
                 pintasan("Keuangan", ft.Icons.ACCOUNT_BALANCE_WALLET_OUTLINED,
-                         "/laporan-penjualan")
+                        "/laporan-penjualan")
             ], spacing=8),
             ft.Row([
                 ft.Text("Pesanan Terbaru", size=17, weight=ft.FontWeight.BOLD, color=TEKS),
                 ft.Container(expand=True),
                 ft.Container(padding=ft.Padding.symmetric(horizontal=9, vertical=5),
-                             border_radius=10, bgcolor="#F5E6E5",
-                             content=ft.Text(f"{aktif} Aktif", size=11, color=MARUN)),
+                            border_radius=10, bgcolor="#F5E6E5",
+                            content=ft.Text(f"{aktif} Aktif", size=11, color=MARUN)),
                 ft.TextButton("Lihat Semua", on_click=lambda e: page.navigate("/pesanan-masuk"),
-                              style=ft.ButtonStyle(color=MARUN))
+                            style=ft.ButtonStyle(color=MARUN))
             ], spacing=5),
             *daftar_kartu
         ], spacing=12, scroll=ft.ScrollMode.AUTO, expand=True)]

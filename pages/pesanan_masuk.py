@@ -24,7 +24,7 @@ def tampilkan_pesanan_masuk(page, pengguna):
     def render():
         semua = orders.ambil_semua_pesanan(pengguna)
         counts = {s: sum(1 for o in semua if o[5] == s)
-                  for s in ("menunggu", "diproses", "selesai")}
+                for s in ("menunggu", "diproses", "selesai")}
         status_tabs.controls.clear()
         for key, label in (("menunggu", "Masuk"), ("diproses", "Diproses"), ("selesai", "Selesai")):
             aktif = selected_status["value"] == key
@@ -43,10 +43,10 @@ def tampilkan_pesanan_masuk(page, pengguna):
             source_chips.controls.append(ft.Button(
                 label, on_click=lambda e, v=label: pilih_sumber(v),
                 style=ft.ButtonStyle(bgcolor=MARUN if aktif else "#FFFFFF",
-                                     color="#FFFFFF" if aktif else REDUP,
-                                     side=ft.BorderSide(1, "#E8DED3"),
-                                     shape=ft.RoundedRectangleBorder(radius=11),
-                                     padding=ft.Padding.symmetric(horizontal=14, vertical=8))
+                                    color="#FFFFFF" if aktif else REDUP,
+                                    side=ft.BorderSide(1, "#E8DED3"),
+                                    shape=ft.RoundedRectangleBorder(radius=11),
+                                    padding=ft.Padding.symmetric(horizontal=14, vertical=8))
             ))
 
         daftar.controls.clear()
@@ -75,9 +75,9 @@ def tampilkan_pesanan_masuk(page, pengguna):
                     ft.Text(f"ORD-{order_id:06d}", size=12, color=REDUP),
                     ft.Container(expand=True),
                     ft.Container(padding=ft.Padding.symmetric(horizontal=8, vertical=4),
-                                 border_radius=9, bgcolor=badge_bg,
-                                 content=ft.Text("Pesanan " + status.title(), size=10,
-                                                 color=badge_color, weight=ft.FontWeight.BOLD))
+                                border_radius=9, bgcolor=badge_bg,
+                                content=ft.Text("Pesanan " + status.title(), size=10,
+                                                color=badge_color, weight=ft.FontWeight.BOLD))
                 ]),
                 ft.Text(buyer, size=14, color=TEKS, weight=ft.FontWeight.BOLD),
                 ft.Text(f"Meja {table} · {method.upper()} · {date}", size=10, color=REDUP),
@@ -92,14 +92,14 @@ def tampilkan_pesanan_masuk(page, pengguna):
             ]
             if status == "menunggu":
                 controls.append(ft.Button("Proses Pesanan", icon=ft.Icons.PLAY_ARROW,
-                                          on_click=lambda e, oid=order_id: ubah_status(oid, "diproses"),
-                                          style=ft.ButtonStyle(bgcolor=MARUN, color="#FFFFFF",
-                                                               shape=ft.RoundedRectangleBorder(radius=11))))
+                                        on_click=lambda e, oid=order_id: ubah_status(oid, "diproses"),
+                                        style=ft.ButtonStyle(bgcolor=MARUN, color="#FFFFFF",
+                                                                shape=ft.RoundedRectangleBorder(radius=11))))
             elif status == "diproses":
                 controls.append(ft.Button("Selesaikan Pesanan", icon=ft.Icons.CHECK,
-                                          on_click=lambda e, oid=order_id: ubah_status(oid, "selesai"),
-                                          style=ft.ButtonStyle(bgcolor=HIJAU, color="#FFFFFF",
-                                                               shape=ft.RoundedRectangleBorder(radius=11))))
+                                        on_click=lambda e, oid=order_id: ubah_status(oid, "selesai"),
+                                        style=ft.ButtonStyle(bgcolor=HIJAU, color="#FFFFFF",
+                                                                shape=ft.RoundedRectangleBorder(radius=11))))
             daftar.controls.append(ft.Container(
                 padding=13, border_radius=17, bgcolor="#FFFFFF",
                 border=ft.Border.all(1, "#E8DED3"),
@@ -150,15 +150,15 @@ def tampilkan_pesanan_masuk(page, pengguna):
             source_chips.controls.append(ft.Button(label,
                 on_click=lambda e, v=label: pilih_sumber(v),
                 style=ft.ButtonStyle(bgcolor=MARUN if label == "Semua" else "#FFFFFF",
-                                     color="#FFFFFF" if label == "Semua" else REDUP,
-                                     side=ft.BorderSide(1, "#E8DED3"),
-                                     shape=ft.RoundedRectangleBorder(radius=11),
-                                     padding=ft.Padding.symmetric(horizontal=14, vertical=8))))
+                                    color="#FFFFFF" if label == "Semua" else REDUP,
+                                    side=ft.BorderSide(1, "#E8DED3"),
+                                    shape=ft.RoundedRectangleBorder(radius=11),
+                                    padding=ft.Padding.symmetric(horizontal=14, vertical=8))))
         # Siapkan daftar pertama tanpa mengirim update ke halaman lebih dulu.
         all_rows = [o for o in semua if o[5] == selected_status["value"]]
         if not all_rows:
             daftar.controls.append(ft.Container(padding=24, border_radius=16, bgcolor="#FFFFFF",
-                                                 content=ft.Text("Belum ada pesanan masuk.", color=REDUP)))
+                                                content=ft.Text("Belum ada pesanan masuk.", color=REDUP)))
         for oid, buyer, table, date, total, status in all_rows:
             items = orders.ambil_detail_pesanan(pengguna, oid)
             daftar.controls.append(ft.Container(
@@ -169,9 +169,9 @@ def tampilkan_pesanan_masuk(page, pengguna):
                     ft.Text(", ".join(f"{n} {q}x" for n,q,_ in items), size=11, color=REDUP),
                     ft.Text(rupiah(total), size=14, color=MARUN, weight=ft.FontWeight.BOLD),
                     ft.Button("Proses Pesanan" if status == "menunggu" else "Selesaikan Pesanan",
-                              on_click=lambda e, order_id=oid, new_status="diproses" if status == "menunggu" else "selesai": ubah_status(order_id,new_status),
-                              style=ft.ButtonStyle(bgcolor=MARUN, color="#FFFFFF",
-                                                   shape=ft.RoundedRectangleBorder(radius=11)))
+                            on_click=lambda e, order_id=oid, new_status="diproses" if status == "menunggu" else "selesai": ubah_status(order_id,new_status),
+                            style=ft.ButtonStyle(bgcolor=MARUN, color="#FFFFFF",
+                                                    shape=ft.RoundedRectangleBorder(radius=11)))
                 ], spacing=7)
             ))
 
@@ -183,7 +183,7 @@ def tampilkan_pesanan_masuk(page, pengguna):
         route="/pesanan-masuk", bgcolor=KREM,
         appbar=ft.AppBar(title=ft.Text("Toko: RM Padang", color=TEKS), bgcolor=KREM,
         actions=[ft.IconButton(ft.Icons.HOME_OUTLINED, tooltip="Beranda penjual",
-                               on_click=lambda e: page.navigate("/penjual"))]),
+                                on_click=lambda e: page.navigate("/penjual"))]),
         controls=[ft.Column([
             ft.Row([ft.IconButton(ft.Icons.ARROW_BACK, on_click=lambda e: page.navigate("/penjual")),
                     ft.Text("Daftar Pesanan", size=18, color=TEKS, weight=ft.FontWeight.BOLD),
