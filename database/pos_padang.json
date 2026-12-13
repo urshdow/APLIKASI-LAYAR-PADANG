@@ -30,7 +30,7 @@
       "deskripsi": "Rendang khas Padang",
       "kategori": "Makanan",
       "gambar": "Menu/rendang.jpg",
-      "stok": 44
+      "stok": 42
     },
     {
       "id": 2,
@@ -308,7 +308,7 @@
     {
       "id": 3,
       "nomor_meja": 3,
-      "status": "terisi"
+      "status": "kosong"
     },
     {
       "id": 4,
@@ -328,7 +328,7 @@
     {
       "id": 7,
       "nomor_meja": 7,
-      "status": "terisi"
+      "status": "kosong"
     },
     {
       "id": 8,
@@ -343,7 +343,7 @@
     {
       "id": 10,
       "nomor_meja": 10,
-      "status": "terisi"
+      "status": "kosong"
     }
   ],
   "orders": [
@@ -485,7 +485,7 @@
       "table_id": 3,
       "tanggal": "2026-12-13 14:51:17",
       "total_harga": 30000,
-      "status": "menunggu",
+      "status": "selesai",
       "sumber": "pembeli",
       "metode_pembayaran": "qris"
     },
@@ -495,7 +495,7 @@
       "table_id": 10,
       "tanggal": "2026-12-13 15:01:37",
       "total_harga": 30000,
-      "status": "menunggu",
+      "status": "selesai",
       "sumber": "pembeli",
       "metode_pembayaran": "tunai"
     },
@@ -505,9 +505,31 @@
       "table_id": 7,
       "tanggal": "2026-12-13 15:02:06",
       "total_harga": 30000,
-      "status": "menunggu",
+      "status": "selesai",
       "sumber": "pembeli",
       "metode_pembayaran": "qris"
+    },
+    {
+      "id": 19,
+      "user_id": 2,
+      "table_id": null,
+      "tanggal": "2026-12-13 15:40:44",
+      "total_harga": 30000,
+      "status": "selesai",
+      "sumber": "kasir",
+      "nama_pelanggan": "Pembeli Kasir",
+      "metode_pembayaran": "tunai"
+    },
+    {
+      "id": 20,
+      "user_id": 2,
+      "table_id": null,
+      "tanggal": "2026-12-13 15:42:29",
+      "total_harga": 30000,
+      "status": "selesai",
+      "sumber": "kasir",
+      "nama_pelanggan": "Pembeli Kasir",
+      "metode_pembayaran": "tunai"
     }
   ],
   "order_details": [
@@ -664,6 +686,20 @@
       "menu_id": 1,
       "jumlah": 1,
       "subtotal": 30000
+    },
+    {
+      "id": 23,
+      "order_id": 19,
+      "menu_id": 1,
+      "jumlah": 1,
+      "subtotal": 30000
+    },
+    {
+      "id": 24,
+      "order_id": 20,
+      "menu_id": 1,
+      "jumlah": 1,
+      "subtotal": 30000
     }
   ],
   "payments": [
@@ -743,13 +779,27 @@
       "metode_pembayaran": "qris",
       "jumlah_bayar": 97000,
       "status_pembayaran": "berhasil"
+    },
+    {
+      "id": 12,
+      "order_id": 19,
+      "metode_pembayaran": "tunai",
+      "jumlah_bayar": 100000,
+      "status_pembayaran": "berhasil"
+    },
+    {
+      "id": 13,
+      "order_id": 20,
+      "metode_pembayaran": "tunai",
+      "jumlah_bayar": 100000,
+      "status_pembayaran": "berhasil"
     }
   ],
   "next_ids": {
     "users": 4,
     "menus": 31,
-    "orders": 19,
-    "order_details": 23,
-    "payments": 12
+    "orders": 21,
+    "order_details": 25,
+    "payments": 14
   }
 }

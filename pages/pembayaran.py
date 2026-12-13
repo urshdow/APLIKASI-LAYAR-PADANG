@@ -42,7 +42,7 @@ def tampilkan_pembayaran(page, pengguna):
     )
 
     pesan = ft.Text()
-    rincian = ft.Column(spacing=8)
+    rincian = ft.Column(spacing=8, horizontal_alignment=ft.CrossAxisAlignment.STRETCH)
     tampilan_qris = ft.Image(src="qris.jpeg", width=180, height=180,
                             fit=ft.BoxFit.CONTAIN, visible=False)
 
@@ -163,7 +163,8 @@ def tampilkan_pembayaran(page, pengguna):
                 ],
                 spacing=15,
                 scroll=ft.ScrollMode.AUTO,
-                expand=True
+                expand=True,
+                horizontal_alignment=ft.CrossAxisAlignment.STRETCH
             )
         ]
     )

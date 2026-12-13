@@ -126,7 +126,7 @@ class OrderService:
         rows = [(o["id"], o.get("nama_pelanggan") or users[o["user_id"]]["nama"],
                 tables[o["table_id"]]["nomor_meja"] if o.get("table_id") in tables else "Kasir",
                 o["tanggal"], o["total_harga"], o["status"])
-                for o in data["orders"] if o["user_id"] in users and o["table_id"] in tables]
+                for o in data["orders"] if o["user_id"] in users]
         return sorted(rows, reverse=True, key=lambda row: row[0])
 
     def ambil_pesanan_pembeli(self, pengguna):

@@ -24,8 +24,8 @@ def tampilkan_laporan_penjualan(page, pengguna):
 
     def kartu_ringkas(judul, nilai, keterangan, warna=MARUN):
         return ft.Container(
-            expand=True, padding=14, border_radius=17, bgcolor="#FFFFFF",
-            border=ft.Border.all(1, "#E8DED3"),
+            expand=True, padding=14, border_radius=10, bgcolor="#FFFFFF",
+            border=ft.Border.all(3, "#E8DED3"),
             content=ft.Column([
                 ft.Text(judul, size=11, color=REDUP),
                 ft.Text(nilai, size=19, color=warna, weight=ft.FontWeight.BOLD),
@@ -53,14 +53,14 @@ def tampilkan_laporan_penjualan(page, pengguna):
                             HIJAU)
             ], spacing=10),
             ft.Container(
-                padding=15, border_radius=17, bgcolor="#FFFFFF",
-                border=ft.Border.all(1, "#E8DED3"),
+                padding=15, border_radius=10, bgcolor="#FFFFFF",
+                border=ft.Border.all(3, "#E8DED3"),
                 content=ft.Column([
                     ft.Row([
                         ft.Text("Analisis Penjualan", size=16, weight=ft.FontWeight.BOLD, color=TEKS),
                         ft.Container(expand=True),
                         ft.Container(padding=ft.Padding.symmetric(horizontal=8, vertical=4),
-                                    border_radius=9, bgcolor="#DDF7E5",
+                                    border_radius=10, bgcolor="#DDF7E5",
                                     content=ft.Text("Data JSON", size=10, color=HIJAU))
                     ]),
                     ft.Divider(height=1, color="#E8DED3"),
@@ -80,8 +80,9 @@ def tampilkan_laporan_penjualan(page, pengguna):
             ft.Button("Ekspor Laporan Penjualan (.csv)", icon=ft.Icons.DOWNLOAD,
                     on_click=ekspor,
                     style=ft.ButtonStyle(bgcolor="#690000", color="#FFFFFF",
-                                            shape=ft.RoundedRectangleBorder(radius=13), padding=15)),
+                                            shape=ft.RoundedRectangleBorder(radius=10), padding=15)),
             pesan,
             ft.Text("Riwayat Transaksi", size=17, color=TEKS, weight=ft.FontWeight.BOLD),
-        ], spacing=12, scroll=ft.ScrollMode.AUTO, expand=True)]
+        ], spacing=12, scroll=ft.ScrollMode.AUTO, expand=True,
+            horizontal_alignment=ft.CrossAxisAlignment.STRETCH)]
     )

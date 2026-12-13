@@ -10,33 +10,28 @@ def tampilkan_kelola_menu(page, pengguna):
     # Form input
     id_menu = ft.TextField(
         label="ID Menu",
-        width=300,
         read_only=True
     )
 
     nama_menu = ft.TextField(
-        label="Nama Menu",
-        width=300
+        label="Nama Menu"
     )
 
     harga = ft.TextField(
-        label="Harga",
-        width=300
+        label="Harga"
     )
 
     deskripsi = ft.TextField(
-        label="Deskripsi",
-        width=300
+        label="Deskripsi"
     )
 
     kategori = ft.TextField(
-        label="Kategori",
-        width=300
+        label="Kategori"
     )
 
     pesan = ft.Text()
 
-    daftar_menu = ft.Column(spacing=10)
+    daftar_menu = ft.Column(spacing=10, horizontal_alignment=ft.CrossAxisAlignment.STRETCH)
 
     def format_rupiah(angka):
         return f"Rp{angka:,}".replace(",", ".")
@@ -100,25 +95,25 @@ def tampilkan_kelola_menu(page, pengguna):
             stok = menu_service.ambil_stok_menu(menu_id)
 
             gambar = ft.Image(src=gambar_path, width=66, height=66,
-                            fit=ft.BoxFit.COVER, border_radius=13) if gambar_path else ft.Icon(
+                            fit=ft.BoxFit.COVER, border_radius=10) if gambar_path else ft.Icon(
                                 ft.Icons.RESTAURANT, size=30, color="#970909")
 
             daftar_menu.controls.append(
                 ft.Container(
-                    padding=13, border_radius=17, bgcolor="#FFFFFF",
-                    border=ft.Border.all(1, "#E8DED3"),
+                    padding=13, border_radius=10, bgcolor="#FFFFFF",
+                    border=ft.Border.all(3, "#E8DED3"),
                     content=ft.Column([
                         ft.Row([
-                            ft.Container(width=64, height=64, border_radius=13,
+                            ft.Container(width=64, height=64, border_radius=10,
                                         bgcolor="#F2E9DF", alignment=ft.Alignment.CENTER,
                                         content=gambar, clip_behavior=ft.ClipBehavior.ANTI_ALIAS),
                             ft.Column([
                                 ft.Row([
                                     ft.Container(padding=ft.Padding.symmetric(horizontal=8, vertical=4),
-                                                border_radius=8, bgcolor="#F2EEE8",
+                                                border_radius=10, bgcolor="#F2EEE8",
                                                 content=ft.Text(kategori_menu or "Menu", size=10, color="#81766F")),
                                     ft.Container(padding=ft.Padding.symmetric(horizontal=8, vertical=4),
-                                                border_radius=8, bgcolor="#DDF7E5",
+                                                border_radius=10, bgcolor="#DDF7E5",
                                                 content=ft.Text(f"Stok: {stok}", size=10, color="#27813A"))
                                 ], spacing=5),
                                 ft.Text(nama, size=15, weight=ft.FontWeight.BOLD, color="#2C2622"),
@@ -143,7 +138,7 @@ def tampilkan_kelola_menu(page, pengguna):
                             ft.IconButton(ft.Icons.ADD_CIRCLE_OUTLINE, icon_color="#27813A",
                                         on_click=lambda e, mid=menu_id: ubah_stok(mid, 1))
                         ], spacing=2)
-                    ], spacing=7)
+                    ], spacing=7, horizontal_alignment=ft.CrossAxisAlignment.STRETCH)
                 )
             )
 
@@ -292,8 +287,8 @@ def tampilkan_kelola_menu(page, pengguna):
         page.update()
 
     form_menu = ft.Container(
-        visible=False, padding=14, border_radius=16, bgcolor="#FFFFFF",
-        border=ft.Border.all(1, "#E8DED3"),
+        visible=False, padding=14, border_radius=10, bgcolor="#FFFFFF",
+        border=ft.Border.all(3, "#E8DED3"),
         content=ft.Column([
             ft.Text("Tambah / Edit Menu", size=15, weight=ft.FontWeight.BOLD),
             id_menu, nama_menu, harga, deskripsi, kategori,
@@ -302,7 +297,7 @@ def tampilkan_kelola_menu(page, pengguna):
                 ft.Button("Simpan Perubahan", on_click=ubah),
                 ft.TextButton("Reset", on_click=reset_form)
             ], wrap=True)
-        ], spacing=8)
+        ], spacing=8, horizontal_alignment=ft.CrossAxisAlignment.STRETCH)
     )
 
     perbarui_daftar(update=False)
@@ -321,12 +316,11 @@ def tampilkan_kelola_menu(page, pengguna):
                     ft.Row([
                         ft.IconButton(ft.Icons.ARROW_BACK, on_click=lambda e: page.navigate("/penjual")),
                         ft.Text("Kelola Menu & Stok", size=19, weight=ft.FontWeight.BOLD),
-                        ft.Container(expand=True),
-                        ft.IconButton(ft.Icons.ADD, tooltip="Tambah menu", on_click=toggle_form)
+                        ft.Container(expand=True)
                     ]),
                     ft.Button("+ Tambah Menu Baru", on_click=toggle_form,
                             style=ft.ButtonStyle(bgcolor="#970909", color="#FFFFFF",
-                                                    shape=ft.RoundedRectangleBorder(radius=13), padding=13)),
+                                                    shape=ft.RoundedRectangleBorder(radius=10), padding=13)),
                     form_menu,
 
                     pesan,
@@ -342,7 +336,8 @@ def tampilkan_kelola_menu(page, pengguna):
                 ],
                 spacing=12,
                 scroll=ft.ScrollMode.AUTO,
-                expand=True
+                expand=True,
+                horizontal_alignment=ft.CrossAxisAlignment.STRETCH
             )
         ]
     )
