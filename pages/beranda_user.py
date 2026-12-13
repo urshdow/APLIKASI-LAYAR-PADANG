@@ -17,7 +17,7 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
     kategori = ["Semua"] + sorted({str(item[4]).strip() for item in semua_menu if item[4]})
 
     def perbarui_keranjang():
-        tombol_keranjang.text = f"Lihat Keranjang  ·  {sum(keranjang.values())} item"
+        tombol_keranjang.content = (f"Lihat Keranjang  ·  {sum(keranjang.values())} item")
         page.update()
 
     def pilih_kategori(value):
@@ -126,52 +126,124 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
         render_kategori()
         render_menu()
 
-    tombol_keranjang = ft.FloatingActionButton(
-        "Lihat Keranjang  ·  " + str(sum(keranjang.values())) + " item",
+    tombol_keranjang = ft.FloatingActionButton(content="Lihat Keranjang  ·  " + str(sum(keranjang.values())) + " item", 
         icon=ft.Icons.SHOPPING_BAG_OUTLINED,
-        on_click=lambda e: page.navigate("/keranjang"),
-        style=ft.ButtonStyle(bgcolor=MARUN, color="#FFFFFF",
-                            shape=ft.RoundedRectangleBorder(radius=13), padding=14)
+        bgcolor=MARUN,
+        foreground_color="#FFFFFF",
+        shape=ft.RoundedRectangleBorder(radius=10),
+        on_click=lambda e: page.navigate("kernnanjag"),
     )
 
     render_kategori()
     render_menu(update=False)
 
-    return ft.View(tombol_keranjang,
+    tombol_keranjang = ft.FloatingActionButton(
+        content="Lihat Keranjang  ·  " + str(sum(keranjang.values())) + " item",
+        icon=ft.Icons.SHOPPING_BAG_OUTLINED,
+        bgcolor=MARUN,
+        foreground_color="#FFFFFF",
+        shape=ft.RoundedRectangleBorder(radius=10),
+        on_click=lambda e: page.navigate("/keranjang"),
+    )
+
+    render_kategori()
+    render_menu(update=False)
+
+    return ft.View(
         route="/pembeli",
+        floating_action_button=tombol_keranjang,
+        floating_action_button_location=ft.FloatingActionButtonLocation.CENTER_FLOAT,
         appbar=ft.AppBar(
-            title=ft.Text("Padang", color=TEKS), bgcolor=KREM,
+            title=ft.Text("Padang", color=TEKS),
+            bgcolor=KREM,
             actions=[
-                ft.IconButton(ft.Icons.RECEIPT_LONG, tooltip="Riwayat pesanan",
-                            on_click=lambda e: page.navigate("/status-pesanan")),
-                ft.IconButton(ft.Icons.LOGOUT, tooltip="Keluar", on_click=logout)
-            ]
+                ft.IconButton(
+                    ft.Icons.RECEIPT_LONG,
+                    tooltip="Riwayat pesanan",
+                    on_click=lambda e: page.navigate("/status-pesanan"),
+                ),
+                ft.IconButton(
+                    ft.Icons.LOGOUT,
+                    tooltip="Keluar",
+                    on_click=logout,
+                ),
+            ],
         ),
         bgcolor=KREM,
-        controls=[ft.Column([
-            ft.Container(
-                padding=16, border=ft.Border.all(1, "#E8DED3"),
-                border_radius=18, bgcolor="#FFFFFF",
-                content=ft.Row([
-                    ft.Container(width=56, height=56, border_radius=15, bgcolor=MARUN,
-                                alignment=ft.Alignment.CENTER,
-                                content=ft.Icon(ft.Icons.STORE, color="#FFFFFF", size=30)),
-                    ft.Column([
-                        ft.Text("Warung Padang Sederhana", size=16,
-                                weight=ft.FontWeight.BOLD, color=TEKS),
-                        ft.Row([
-                            ft.Text("Masakan Padang", size=12, color=REDUP),
-                            ft.Text("•", color=REDUP),
-                            ft.Icon(ft.Icons.STAR, color="#E3A800", size=15),
-                            ft.Text("4.8", size=12, color="#18863B", weight=ft.FontWeight.BOLD)
-                        ], spacing=5)
-                    ], spacing=5, expand=True)
-                ], spacing=12)
-            ),
-            pencarian,
-            chips,
-            ft.Text("Daftar Menu", size=18, weight=ft.FontWeight.BOLD, color=TEKS),
-            daftar_kartu,
-            ft.Container(height=4),
-        ], spacing=12, scroll=ft.ScrollMode.AUTO, expand=True)]
+        controls=[
+            ft.Column(
+                [
+                    ft.Container(
+                        padding=15,
+                        border=ft.Border.all(3, "#E8DED3"),
+                        border_radius=10,
+                        bgcolor="#FFFFFF",
+                        content=ft.Row(
+                            [
+                                ft.Container(
+                                    width=56,
+                                    height=56,
+                                    border_radius=10,
+                                    bgcolor=MARUN,
+                                    alignment=ft.Alignment.CENTER,
+                                    content=ft.Icon(
+                                        ft.Icons.STORE,
+                                        color="#FFFFFF",
+                                        size=30,
+                                    ),
+                                ),
+                                ft.Column(
+                                    [
+                                        ft.Text(
+                                            "Warung Padang Sederhana",
+                                            size=16,
+                                            weight=ft.FontWeight.BOLD,
+                                            color=TEKS,
+                                        ),
+                                        ft.Row(
+                                            [
+                                                ft.Text(
+                                                    "Masakan Padang",
+                                                    size=12,
+                                                    color=REDUP,
+                                                ),
+                                                ft.Text("•", color=REDUP),
+                                                ft.Icon(
+                                                    ft.Icons.STAR,
+                                                    color="#E3A800",
+                                                    size=15,
+                                                ),
+                                                ft.Text(
+                                                    "4.8",
+                                                    size=12,
+                                                    color="#18863B",
+                                                    weight=ft.FontWeight.BOLD,
+                                                ),
+                                            ],
+                                            spacing=5,
+                                        ),
+                                    ],
+                                    spacing=5,
+                                    expand=True,
+                                ),
+                            ],
+                            spacing=12,
+                        ),
+                    ),
+                    pencarian,
+                    chips,
+                    ft.Text(
+                        "Daftar Menu",
+                        size=18,
+                        weight=ft.FontWeight.BOLD,
+                        color=TEKS, 
+                    ),
+                    daftar_kartu,
+                    ft.Container(height=4),
+                ],
+                spacing=12,
+                scroll=ft.ScrollMode.AUTO,
+                expand=True,
+            )
+        ],
     )
