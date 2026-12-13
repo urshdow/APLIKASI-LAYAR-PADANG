@@ -244,6 +244,7 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
                 spacing=12,
                 scroll=ft.ScrollMode.AUTO,
                 expand=True,
+                horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
             )
         ],
     )
