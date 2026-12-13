@@ -12,7 +12,7 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
     menu_service = MenuService()
     semua_menu = menu_service.ambil_semua_menu()
     kategori_aktif = {"nilai": "Semua"}
-    daftar_kartu = ft.Column(spacing=10)
+    daftar_kartu = ft.Column(spacing=5)
 
     kategori = ["Semua"] + sorted({str(item[4]).strip() for item in semua_menu if item[4]})
 
@@ -42,13 +42,13 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
             stok = menu_service.ambil_stok_menu(menu_id)
             gambar_path = menu_service.ambil_gambar_menu(menu_id)
             gambar_kontrol = (
-                ft.Image(src=gambar_path, width=58, height=58,
-                        fit=ft.BoxFit.COVER, border_radius=14)
+                ft.Image(src=gambar_path, width=65, height=65,
+                        fit=ft.BoxFit.COVER, border_radius=10)
                 if gambar_path else
                 ft.Icon(ft.Icons.RESTAURANT, color=MARUN, size=26)
             )
             gambar = ft.Container(
-                width=58, height=58, border_radius=14, bgcolor="#F2E9DF",
+                width=65, height=65, border_radius=10, bgcolor="#F2E9DF",
                 alignment=ft.Alignment.CENTER,
                 clip_behavior=ft.ClipBehavior.ANTI_ALIAS,
                 content=gambar_kontrol
@@ -67,8 +67,8 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
                 perbarui_keranjang()
 
             daftar_kartu.controls.append(ft.Container(
-                padding=13, border=ft.Border.all(1, "#E8DED3"),
-                border_radius=18, bgcolor="#FFFFFF",
+                padding=5, border=ft.Border.all(3, "#E8DED3"),
+                border_radius=10, bgcolor="#FFFFFF",
                 content=ft.Row([
                     gambar,
                     ft.Column([
@@ -78,15 +78,15 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
                                         content=ft.Text(kat or "Menu", size=11, color=REDUP)),
                             ft.Container(padding=ft.Padding.symmetric(horizontal=8, vertical=4),
                                         border_radius=8, bgcolor="#DDF7E5",
-                                        content=ft.Text(f"Stok: {stok}", size=10, color="#27813A")),
+                                        content=ft.Text(f"Stok: {stok}", size=11, color="#27813A")),
                         ]),
-                        ft.Text(nama, size=15, weight=ft.FontWeight.BOLD, color=TEKS),
+                        ft.Text(nama, size=16, weight=ft.FontWeight.BOLD, color=TEKS),
                         ft.Text(f"Rp {harga:,}".replace(",", "."), size=14,
                                 color=MARUN, weight=ft.FontWeight.BOLD),
                     ], spacing=4, expand=True),
                     ft.Row([
                         ft.IconButton(ft.Icons.REMOVE_CIRCLE_OUTLINE,
-                                    icon_color="#837A74", icon_size=24,
+                                    icon_color=MARUN, icon_size=24,
                                     on_click=lambda e, mid=menu_id: ubah_jumlah(-1, mid)),
                         ft.Text(str(jumlah), size=14, weight=ft.FontWeight.BOLD,
                                 width=18, text_align=ft.TextAlign.CENTER),
@@ -101,7 +101,7 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
 
     pencarian = ft.TextField(
         hint_text="Cari menu makanan...", prefix_icon=ft.Icons.SEARCH,
-        border_radius=14, bgcolor="#FFFFFF", border_color="#E8DED3",
+        border_radius=10, bgcolor="#FFFFFF", border_color="#E8DED3",
         on_change=render_menu
     )
 
@@ -117,7 +117,7 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
                     bgcolor=MARUN if aktif else "#FFFFFF",
                     color="#FFFFFF" if aktif else TEKS,
                     side=ft.BorderSide(1, MARUN if aktif else "#E8DED3"),
-                    shape=ft.RoundedRectangleBorder(radius=12), padding=ft.Padding.symmetric(horizontal=17, vertical=10)
+                    shape=ft.RoundedRectangleBorder(radius=10), padding=ft.Padding.symmetric(horizontal=17, vertical=10)
                 )
             ))
 
@@ -155,7 +155,7 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
                 content=ft.Row([
                     ft.Container(width=56, height=56, border_radius=15, bgcolor=MARUN,
                                 alignment=ft.Alignment.CENTER,
-                                content=ft.Icon(ft.Icons.STORE, color="#FFFFFF", size=27)),
+                                content=ft.Icon(ft.Icons.STORE, color="#FFFFFF", size=30)),
                     ft.Column([
                         ft.Text("Warung Padang Sederhana", size=16,
                                 weight=ft.FontWeight.BOLD, color=TEKS),
