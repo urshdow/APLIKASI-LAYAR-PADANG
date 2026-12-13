@@ -52,16 +52,16 @@ class OrderService:
             print("Metode pembayaran tidak valid!")
             return None
         data["orders"].append({"id": order_id, "user_id": pengguna.id, "table_id": table_id,
-                               "tanggal": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-                               "total_harga": total, "status": "menunggu",
-                               "sumber": "pembeli",
-                               "metode_pembayaran": metode_pembayaran})
+                                "tanggal": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                                "total_harga": total, "status": "menunggu",
+                                "sumber": "pembeli",
+                                "metode_pembayaran": metode_pembayaran})
         for menu_id, jumlah, subtotal in detail:
             detail_id = data["next_ids"]["order_details"]
             data["next_ids"]["order_details"] += 1
             data["order_details"].append({"id": detail_id, "order_id": order_id,
-                                          "menu_id": menu_id, "jumlah": jumlah,
-                                          "subtotal": subtotal})
+                                        "menu_id": menu_id, "jumlah": jumlah,
+                                        "subtotal": subtotal})
         meja["status"] = "terisi"
         self.db.simpan_data(data)
         print("Pesanan berhasil dibuat!")
@@ -124,8 +124,8 @@ class OrderService:
         users = {u["id"]: u for u in data["users"]}
         tables = {t["id"]: t for t in data["tables"]}
         rows = [(o["id"], o.get("nama_pelanggan") or users[o["user_id"]]["nama"],
-                 tables[o["table_id"]]["nomor_meja"] if o.get("table_id") in tables else "Kasir",
-                 o["tanggal"], o["total_harga"], o["status"])
+                    tables[o["table_id"]]["nomor_meja"] if o.get("table_id") in tables else "Kasir",
+                    o["tanggal"], o["total_harga"], o["status"])
                 for o in data["orders"] if o["user_id"] in users and o["table_id"] in tables]
         return sorted(rows, reverse=True, key=lambda row: row[0])
 
@@ -136,7 +136,7 @@ class OrderService:
         data = self.db.baca_data()
         tables = {t["id"]: t for t in data["tables"]}
         rows = [(o["id"], tables[o["table_id"]]["nomor_meja"], o["tanggal"],
-                 o["total_harga"], o["status"])
+                    o["total_harga"], o["status"])
                 for o in data["orders"] if o["user_id"] == pengguna.id and o["table_id"] in tables]
         return sorted(rows, reverse=True, key=lambda row: row[0])
 
@@ -154,7 +154,7 @@ class OrderService:
             return []
         data = self.db.baca_data()
         order = next((o for o in data["orders"]
-                      if o["id"] == order_id and o["user_id"] == pengguna.id), None)
+                        if o["id"] == order_id and o["user_id"] == pengguna.id), None)
         if order is None:
             return []
         menus = {m["id"]: m for m in data["menus"]}

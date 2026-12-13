@@ -11,7 +11,7 @@ class UserService:
             raise ValueError("Username sudah digunakan!")
         user_id = data["next_ids"]["users"]
         data["users"].append({"id": user_id, "nama": nama, "username": username,
-                              "password": password, "role": role})
+                            "password": password, "role": role})
         data["next_ids"]["users"] += 1
         self.db.simpan_data(data)
         print("Pengguna berhasil didaftarkan!")
@@ -24,7 +24,7 @@ class UserService:
     def login(self, username, password):
         data = self.db.baca_data()
         user = next((u for u in data["users"]
-                     if u["username"] == username and u["password"] == password), None)
+                    if u["username"] == username and u["password"] == password), None)
         if user is None:
             return None
         return (user["id"], user["nama"], user["username"], user["password"], user["role"])

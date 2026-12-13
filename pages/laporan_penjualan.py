@@ -36,7 +36,7 @@ def tampilkan_laporan_penjualan(page, pengguna):
     return ft.View(
         route="/laporan-penjualan", bgcolor=KREM,
         appbar=ft.AppBar(title=ft.Text("Toko: RM Padang", color=TEKS), bgcolor=KREM,
-                         actions=[ft.IconButton(ft.Icons.HOME_OUTLINED, tooltip="Beranda penjual",
+                        actions=[ft.IconButton(ft.Icons.HOME_OUTLINED, tooltip="Beranda penjual",
                                                 on_click=lambda e: page.navigate("/penjual"))]),
         controls=[ft.Column([
             ft.Row([
@@ -47,10 +47,10 @@ def tampilkan_laporan_penjualan(page, pengguna):
             ]),
             ft.Row([
                 kartu_ringkas("Pendapatan Hari Ini", rupiah(analitik.get("hari_ini", 0)),
-                              f"{analitik.get('pesanan_selesai', 0)} order selesai"),
+                            f"{analitik.get('pesanan_selesai', 0)} order selesai"),
                 kartu_ringkas("Total Pendapatan", rupiah(analitik.get("total", 0)),
-                              f"{analitik.get('pesanan_selesai', 0)} selesai · {analitik.get('pesanan_aktif', 0)} aktif",
-                              HIJAU)
+                            f"{analitik.get('pesanan_selesai', 0)} selesai · {analitik.get('pesanan_aktif', 0)} aktif",
+                            HIJAU)
             ], spacing=10),
             ft.Container(
                 padding=15, border_radius=17, bgcolor="#FFFFFF",
@@ -60,8 +60,8 @@ def tampilkan_laporan_penjualan(page, pengguna):
                         ft.Text("Analisis Penjualan", size=16, weight=ft.FontWeight.BOLD, color=TEKS),
                         ft.Container(expand=True),
                         ft.Container(padding=ft.Padding.symmetric(horizontal=8, vertical=4),
-                                     border_radius=9, bgcolor="#DDF7E5",
-                                     content=ft.Text("Data JSON", size=10, color=HIJAU))
+                                    border_radius=9, bgcolor="#DDF7E5",
+                                    content=ft.Text("Data JSON", size=10, color=HIJAU))
                     ]),
                     ft.Divider(height=1, color="#E8DED3"),
                     ft.Row([ft.Text("Menu Terlaris", size=12, color=REDUP), ft.Container(expand=True),
@@ -78,9 +78,9 @@ def tampilkan_laporan_penjualan(page, pengguna):
                 ], spacing=10)
             ),
             ft.Button("Ekspor Laporan Penjualan (.csv)", icon=ft.Icons.DOWNLOAD,
-                      on_click=ekspor,
-                      style=ft.ButtonStyle(bgcolor="#690000", color="#FFFFFF",
-                                           shape=ft.RoundedRectangleBorder(radius=13), padding=15)),
+                    on_click=ekspor,
+                    style=ft.ButtonStyle(bgcolor="#690000", color="#FFFFFF",
+                                        shape=ft.RoundedRectangleBorder(radius=13), padding=15)),
             pesan,
             ft.Text("Riwayat Transaksi", size=17, color=TEKS, weight=ft.FontWeight.BOLD),
         ], spacing=12, scroll=ft.ScrollMode.AUTO, expand=True)]

@@ -19,7 +19,7 @@ class MenuService:
         data = self.db.baca_data()
         menu_id = data["next_ids"]["menus"]
         data["menus"].append({"id": menu_id, "nama_menu": nama_menu, "harga": harga,
-                              "deskripsi": deskripsi, "kategori": kategori, "stok": 50})
+                            "deskripsi": deskripsi, "kategori": kategori, "stok": 50, "gambar": None})
         data["next_ids"]["menus"] += 1
         self.db.simpan_data(data)
         print("Menu berhasil ditambahkan!")
