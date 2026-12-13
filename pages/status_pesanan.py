@@ -53,10 +53,10 @@ def tampilkan_status_pesanan(page, pengguna):
                                 weight=ft.FontWeight.BOLD, color=TEKS),
                         ft.Container(expand=True),
                         ft.Container(padding=ft.Padding.symmetric(horizontal=10, vertical=5),
-                                    border_radius=10, bgcolor=warna_badge,
-                                    content=ft.Text("Pesanan Selesai" if status_selesai else "Masuk",
-                                                    size=11, color=warna_teks,
-                                                    weight=ft.FontWeight.BOLD))
+                                     border_radius=10, bgcolor=warna_badge,
+                                     content=ft.Text("Pesanan Selesai" if status_selesai else "Masuk",
+                                                     size=11, color=warna_teks,
+                                                     weight=ft.FontWeight.BOLD))
                     ]),
                     ft.Row([
                         ft.Text("Warung Padang Sederhana", size=12, color=TEKS),
@@ -89,7 +89,7 @@ def tampilkan_status_pesanan(page, pengguna):
                     ft.Text("Pindai QRIS untuk membayar", size=12,
                             weight=ft.FontWeight.BOLD, color=TEKS),
                     ft.Image(src="qris.jpeg", width=190, height=220,
-                            fit=ft.BoxFit.CONTAIN)
+                             fit=ft.BoxFit.CONTAIN)
                 ])
             daftar_pesanan.controls.append(ft.Container(
                 padding=15, border_radius=18, bgcolor="#FFFFFF",
@@ -105,7 +105,7 @@ def tampilkan_status_pesanan(page, pengguna):
         appbar=ft.AppBar(
             title=ft.Text("Halo, " + pengguna.nama, color=TEKS), bgcolor=KREM,
             actions=[ft.IconButton(ft.Icons.REFRESH, tooltip="Perbarui",
-                                    on_click=perbarui_pesanan)]
+                                   on_click=perbarui_pesanan)]
         ),
         controls=[ft.Column([
             ft.Row([

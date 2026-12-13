@@ -76,7 +76,7 @@ def tampilkan_checkout(page, pengguna, keranjang):
         content=ft.Row([
             ft.Icon(ft.Icons.PAYMENTS_OUTLINED, color=MARUN),
             ft.Column([ft.Text("Tunai", weight=ft.FontWeight.BOLD, color=TEKS),
-                        ft.Text("Bayar menggunakan uang tunai", size=10, color=REDUP)], spacing=3, expand=True),
+                       ft.Text("Bayar menggunakan uang tunai", size=10, color=REDUP)], spacing=3, expand=True),
             ft.Icon(ft.Icons.RADIO_BUTTON_CHECKED, color=MARUN)
         ])
     )
@@ -86,7 +86,7 @@ def tampilkan_checkout(page, pengguna, keranjang):
         content=ft.Row([
             ft.Icon(ft.Icons.QR_CODE_2, color=MARUN),
             ft.Column([ft.Text("QRIS", weight=ft.FontWeight.BOLD, color=TEKS),
-                        ft.Text("Pindai dengan aplikasi pembayaran", size=10, color=REDUP)], spacing=3, expand=True),
+                       ft.Text("Pindai dengan aplikasi pembayaran", size=10, color=REDUP)], spacing=3, expand=True),
             ft.Icon(ft.Icons.RADIO_BUTTON_UNCHECKED, color=REDUP)
         ])
     )
@@ -94,7 +94,7 @@ def tampilkan_checkout(page, pengguna, keranjang):
     tombol_buat = ft.Button(
         "Konfirmasi Pesanan", icon=ft.Icons.CHECK,
         style=ft.ButtonStyle(bgcolor=MARUN, color="#FFFFFF",
-                            shape=ft.RoundedRectangleBorder(radius=13), padding=14)
+                             shape=ft.RoundedRectangleBorder(radius=13), padding=14)
     )
 
     def konfirmasi(e):
@@ -155,7 +155,7 @@ def tampilkan_checkout(page, pengguna, keranjang):
             ft.Row([
                 pilihan_meja,
                 ft.IconButton(ft.Icons.REFRESH, tooltip="Perbarui meja",
-                            on_click=perbarui_meja)
+                              on_click=perbarui_meja)
             ], vertical_alignment=ft.CrossAxisAlignment.CENTER),
             tombol_buat,
             status

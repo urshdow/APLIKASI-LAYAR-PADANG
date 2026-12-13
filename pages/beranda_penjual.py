@@ -80,8 +80,8 @@ def tampilkan_beranda_penjual(page, pengguna, logout):
                 border=ft.Border.all(1, "#E8DED3"),
                 content=ft.Row([
                     ft.Container(width=46, height=46, border_radius=13, bgcolor=MARUN,
-                                alignment=ft.Alignment.CENTER,
-                                content=ft.Icon(ft.Icons.STORE, color="#FFFFFF", size=23)),
+                                 alignment=ft.Alignment.CENTER,
+                                 content=ft.Icon(ft.Icons.STORE, color="#FFFFFF", size=23)),
                     ft.Column([
                         ft.Text("RM Padang", size=15, weight=ft.FontWeight.BOLD, color=TEKS),
                         ft.Row([
