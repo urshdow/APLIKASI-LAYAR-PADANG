@@ -53,7 +53,7 @@ def tampilkan_login(page, setelah_login, buka_register):
         route="/login",
 
         appbar=ft.AppBar(
-            title=ft.Text("POS Padang")
+            title=ft.Text("Layar Padang")
         ),
 
         controls=[
@@ -76,7 +76,7 @@ def tampilkan_login(page, setelah_login, buka_register):
                                     alignment=ft.Alignment.CENTER,
                                     content=ft.Text("🍲", size=30)
                                 ),
-                                ft.Text("RUMAH MAKAN PADANG", size=13,
+                                ft.Text("LAYAR PADANG", size=13,
                                         color="#8B2525", weight=ft.FontWeight.BOLD),
                                 ft.Text("Selamat datang", size=28,
                                         weight=ft.FontWeight.BOLD, color="#292321"),

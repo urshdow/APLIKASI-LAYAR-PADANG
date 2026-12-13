@@ -17,7 +17,7 @@ from pages.kelola_menu import tampilkan_kelola_menu
 
 def main(page: ft.Page):
 
-    page.title = "POS Padang"
+    page.title = "Layar Padang"
 
     # =========================
     # TEMA APLIKASI

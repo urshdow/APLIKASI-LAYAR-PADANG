@@ -59,7 +59,7 @@ def tampilkan_status_pesanan(page, pengguna):
                                                     weight=ft.FontWeight.BOLD))
                     ]),
                     ft.Row([
-                        ft.Text("Warung Padang Sederhana", size=12, color=TEKS),
+                        ft.Text("Layar Padang", size=12, color=TEKS),
                         ft.Container(expand=True),
                         ft.Text(f"{metode.upper()} · {tanggal_singkat}", size=10, color=REDUP)
                     ]),

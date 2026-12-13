@@ -205,7 +205,7 @@ def tampilkan_pesanan_masuk(page, pengguna):
     render_awal()
     return ft.View(
         route="/pesanan-masuk", bgcolor=KREM,
-        appbar=ft.AppBar(title=ft.Text("Toko: RM Padang", color=TEKS), bgcolor=KREM,
+        appbar=ft.AppBar(title=ft.Text("Toko: Layar Padang", color=TEKS), bgcolor=KREM,
         actions=[ft.IconButton(ft.Icons.HOME_OUTLINED, tooltip="Beranda penjual",
                                 on_click=lambda e: page.navigate("/penjual"))]),
         controls=[ft.Column([

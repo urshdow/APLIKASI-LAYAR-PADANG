@@ -35,7 +35,7 @@ def tampilkan_laporan_penjualan(page, pengguna):
 
     return ft.View(
         route="/laporan-penjualan", bgcolor=KREM,
-        appbar=ft.AppBar(title=ft.Text("Toko: RM Padang", color=TEKS), bgcolor=KREM,
+        appbar=ft.AppBar(title=ft.Text("Toko: Layar Padang", color=TEKS), bgcolor=KREM,
                         actions=[ft.IconButton(ft.Icons.HOME_OUTLINED, tooltip="Beranda penjual",
                                                 on_click=lambda e: page.navigate("/penjual"))]),
         controls=[ft.Column([

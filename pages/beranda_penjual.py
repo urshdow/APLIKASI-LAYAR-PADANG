@@ -91,7 +91,7 @@ def tampilkan_beranda_penjual(page, pengguna, logout):
     return ft.View(
         route="/penjual",
         appbar=ft.AppBar(
-            title=ft.Text("Toko: Rumah Makan Padang", color=TEKS),
+            title=ft.Text("Toko: Layar Padang", color=TEKS),
             bgcolor=KREM,
             actions=[ft.IconButton(ft.Icons.LOGOUT, tooltip="Keluar", on_click=logout)]
         ),
@@ -105,7 +105,7 @@ def tampilkan_beranda_penjual(page, pengguna, logout):
                                 alignment=ft.Alignment.CENTER,
                                 content=ft.Icon(ft.Icons.STORE, color="#FFFFFF", size=23)),
                     ft.Column([
-                        ft.Text("RM Padang", size=15, weight=ft.FontWeight.BOLD, color=TEKS),
+                        ft.Text("Layar Padang", size=15, weight=ft.FontWeight.BOLD, color=TEKS),
                         ft.Row([
                             ft.Text("Panel Penjual", size=11, color=REDUP),
                             ft.Text("•", color=REDUP),

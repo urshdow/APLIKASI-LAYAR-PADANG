@@ -161,7 +161,7 @@ def tampilkan_kasir_cepat(page, pengguna):
     render_products(update=False)
     return ft.View(
         route="/kasir", bgcolor=KREM,
-        appbar=ft.AppBar(title=ft.Text("Toko: RM Padang", color=TEKS), bgcolor=KREM),
+        appbar=ft.AppBar(title=ft.Text("Toko: Layar Padang", color=TEKS), bgcolor=KREM),
         controls=[ft.Column([
             ft.Row([ft.IconButton(ft.Icons.ARROW_BACK, on_click=lambda e: page.navigate("/penjual")),
                     ft.Text("Kasir Cepat", size=18, weight=ft.FontWeight.BOLD, color=TEKS),

@@ -109,7 +109,7 @@ def tampilkan_register(page):
         route="/register",
 
         appbar=ft.AppBar(
-            title=ft.Text("Registrasi POS Padang")
+            title=ft.Text("Registrasi Layar Padang")
         ),
 
         controls=[

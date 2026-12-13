@@ -154,7 +154,7 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
         floating_action_button=tombol_keranjang,
         floating_action_button_location=ft.FloatingActionButtonLocation.CENTER_FLOAT,
         appbar=ft.AppBar(
-            title=ft.Text("Padang", color=TEKS),
+            title=ft.Text("Layar Padang", color=TEKS),
             bgcolor=KREM,
             actions=[
                 ft.IconButton(
@@ -195,7 +195,7 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
                                 ft.Column(
                                     [
                                         ft.Text(
-                                            "Warung Padang Sederhana",
+                                            "Layar Padang",
                                             size=16,
                                             weight=ft.FontWeight.BOLD,
                                             color=TEKS,
