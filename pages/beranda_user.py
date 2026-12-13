@@ -126,7 +126,7 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
         render_kategori()
         render_menu()
 
-    tombol_keranjang = ft.Button(
+    tombol_keranjang = ft.FloatingActionButton(
         "Lihat Keranjang  ·  " + str(sum(keranjang.values())) + " item",
         icon=ft.Icons.SHOPPING_BAG_OUTLINED,
         on_click=lambda e: page.navigate("/keranjang"),
@@ -137,7 +137,7 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
     render_kategori()
     render_menu(update=False)
 
-    return ft.View(
+    return ft.View(tombol_keranjang,
         route="/pembeli",
         appbar=ft.AppBar(
             title=ft.Text("Padang", color=TEKS), bgcolor=KREM,
@@ -173,6 +173,5 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
             ft.Text("Daftar Menu", size=18, weight=ft.FontWeight.BOLD, color=TEKS),
             daftar_kartu,
             ft.Container(height=4),
-            tombol_keranjang,
         ], spacing=12, scroll=ft.ScrollMode.AUTO, expand=True)]
     )
