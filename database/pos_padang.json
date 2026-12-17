@@ -20,6 +20,27 @@
       "username": "siti123",
       "password": "belajar123",
       "role": "pembeli"
+    },
+    {
+      "id": 4,
+      "nama": "budi",
+      "username": "budi1234",
+      "password": "1234abc",
+      "role": "pembeli"
+    },
+    {
+      "id": 5,
+      "nama": "siti",
+      "username": "siti1234",
+      "password": "pass123",
+      "role": "pembeli"
+    },
+    {
+      "id": 6,
+      "nama": "marsel",
+      "username": "marsel123",
+      "password": "pass1234",
+      "role": "pembeli"
     }
   ],
   "menus": [
@@ -796,7 +817,7 @@
     }
   ],
   "next_ids": {
-    "users": 4,
+    "users": 7,
     "menus": 31,
     "orders": 21,
     "order_details": 25,
