@@ -35,9 +35,11 @@ def tampilkan_kelola_menu(page, pengguna):
 
     daftar_menu = ft.Column(spacing=10, horizontal_alignment=ft.CrossAxisAlignment.STRETCH)
 
+    # Mengubah angka harga menjadi format rupiah.
     def format_rupiah(angka):
         return f"Rp{angka:,}".replace(",", ".")
 
+    # Mengubah stok menu lalu memperbarui daftar menu.
     def ubah_stok(menu_id, delta):
         if menu_service.ubah_stok(pengguna, menu_id, delta):
             pesan.value = "Stok berhasil diperbarui."
@@ -47,6 +49,7 @@ def tampilkan_kelola_menu(page, pengguna):
             page.update()
 
     # Mengisi form dengan menu yang dipilih agar bisa diedit atau dihapus.
+    # Menyalin data menu terpilih ke kolom form.
     def pilih_menu(menu_id, nama, harga_menu, deskripsi_menu, kategori_menu):
 
         id_menu.value = str(menu_id)
@@ -61,6 +64,7 @@ def tampilkan_kelola_menu(page, pengguna):
         page.update()
 
     # Mengosongkan kolom form setelah selesai atau batal mengedit.
+    # Mengosongkan kolom form.
     def reset_form(e=None):
 
         id_menu.value = ""
@@ -280,10 +284,12 @@ def tampilkan_kelola_menu(page, pengguna):
 
         page.show_dialog(dialog)
 
+    # Mengisi data menu pada form sebelum menu dihapus.
     def hapus_menu_kartu(e, menu_id, nama, harga_menu, deskripsi_menu, kategori_menu):
         pilih_menu(menu_id, nama, harga_menu, deskripsi_menu, kategori_menu)
         hapus(e)
 
+    # Membuka atau menutup form menu.
     def toggle_form(e):
         form_menu.visible = not form_menu.visible
         page.update()
@@ -304,6 +310,7 @@ def tampilkan_kelola_menu(page, pengguna):
 
     perbarui_daftar(update=False)
 
+    # Menyusun halaman kelola menu, form, dan daftar menu.
     return ft.View(
         route="/kelola-menu",
 

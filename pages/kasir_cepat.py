@@ -20,11 +20,13 @@ def tampilkan_kasir_cepat(page, pengguna):
     menus = menu_service.ambil_semua_menu()
     cart = {}
     selected_method = {"value": "tunai"}
+    # Kolom pencarian dan area daftar menu.
     search = ft.TextField(hint_text="Cari menu...", prefix_icon=ft.Icons.SEARCH,
                         border_radius=10, bgcolor="#FFFFFF")
     products = ft.Column(spacing=9, horizontal_alignment=ft.CrossAxisAlignment.STRETCH)
     cart_view = ft.Column(spacing=5)
     total_text = ft.Text("Rp 0", size=20, color=MARUN, weight=ft.FontWeight.BOLD)
+    # Kolom uang yang diterima dan nama pelanggan opsional.
     amount = ft.TextField(label="Nominal diterima", keyboard_type=ft.KeyboardType.NUMBER)
     customer_name = ft.TextField(label="Nama pelanggan (opsional)", border_radius=10)
     message = ft.Text(size=12, color=HIJAU)
@@ -114,6 +116,7 @@ def tampilkan_kasir_cepat(page, pengguna):
         qris_card.bgcolor = "#F6E8E6" if method == "qris" else "#FFFFFF"
         page.update()
 
+    # Tombol pilihan pembayaran tunai dan QRIS.
     cash_card = ft.Container(
         on_click=lambda e: choose_method("tunai"), padding=11,
         border=ft.Border.all(3, MARUN), border_radius=10, bgcolor="#F6E8E6",
@@ -168,6 +171,7 @@ def tampilkan_kasir_cepat(page, pengguna):
         page.update()
 
     render_products(update=False)
+    # Menyusun halaman kasir cepat: menu, keranjang, pembayaran, dan konfirmasi.
     return ft.View(
         route="/kasir", bgcolor=KREM,
         appbar=ft.AppBar(title=ft.Text("Toko: Layar Padang", color=TEKS), bgcolor=KREM),

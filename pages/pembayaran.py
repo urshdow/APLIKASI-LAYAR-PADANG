@@ -32,6 +32,7 @@ def tampilkan_pembayaran(page, pengguna):
         ]
     )
 
+    # Metode pembayaran yang tercatat pada pesanan terpilih.
     metode_pembayaran = ft.Dropdown(
         label="Metode Pembayaran",
         disabled=True,
@@ -40,6 +41,7 @@ def tampilkan_pembayaran(page, pengguna):
             ft.DropdownOption(key="qris", text="QRIS")
         ]
     )
+    # Kolom nominal uang yang diterima kasir.
     jumlah_bayar = ft.TextField(
         label="Jumlah Uang Dibayarkan",
         keyboard_type=ft.KeyboardType.NUMBER
@@ -47,6 +49,7 @@ def tampilkan_pembayaran(page, pengguna):
 
     pesan = ft.Text()
     rincian = ft.Column(spacing=8, horizontal_alignment=ft.CrossAxisAlignment.STRETCH)
+    # Gambar QRIS yang ditampilkan jika metode pesanan adalah QRIS.
     tampilan_qris = ft.Image(src="qris.jpeg", width=180, height=180,
                             fit=ft.BoxFit.CONTAIN, visible=False)
 
@@ -138,6 +141,7 @@ def tampilkan_pembayaran(page, pengguna):
 
     tombol_proses.on_click = proses_pembayaran
 
+    # Menyusun halaman pembayaran penjual dan menampilkan hasil transaksi.
     return ft.View(
         route="/pembayaran",
 

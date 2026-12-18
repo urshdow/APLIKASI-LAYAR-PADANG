@@ -91,6 +91,7 @@ def tampilkan_beranda_penjual(page, pengguna, logout):
             content=ft.Text("Belum ada pesanan masuk.", color=REDUP)
         ))
 
+    # Menyusun beranda penjual, termasuk jumlah pesanan aktif dan pintasan fitur.
     return ft.View(
         route="/penjual",
         appbar=ft.AppBar(
