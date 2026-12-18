@@ -23,6 +23,7 @@ def tampilkan_pesanan_masuk(page, pengguna):
     source_chips = ft.Row(spacing=8, scroll=ft.ScrollMode.AUTO)
     pesan = ft.Text(size=12, color=HIJAU)
 
+    # Menampilkan harga dalam format rupiah.
     def rupiah(n):
         return f"Rp {n:,}".replace(",", ".")
 
@@ -140,11 +141,13 @@ def tampilkan_pesanan_masuk(page, pengguna):
         return {"menunggu": "Masuk", "diproses": "Diproses", "selesai": "Selesai"}.get(status, status)
 
     # Mengubah status yang sedang dipakai untuk menyaring pesanan.
+    # Memilih tab status pesanan yang ingin dilihat.
     def pilih_status(status):
         selected_status["value"] = status
         render()
 
     # Menyaring pesanan berdasarkan asal pesanan.
+    # Memilih asal pesanan yang ingin dilihat.
     def pilih_sumber(source):
         selected_source["value"] = source
         render()
@@ -165,6 +168,7 @@ def tampilkan_pesanan_masuk(page, pengguna):
             actions=[ft.TextButton("Tutup", on_click=lambda e: page.pop_dialog())]
         ))
 
+    # Menyiapkan tab status dan pilihan sumber saat halaman pertama dibuka.
     def render_awal():
         # Bangun kontrol awal tanpa memanggil update sebelum View terpasang.
         semua = orders.ambil_semua_pesanan(pengguna)
@@ -212,6 +216,7 @@ def tampilkan_pesanan_masuk(page, pengguna):
         return f"Rp {n:,}".replace(",", ".")
 
     render_awal()
+    # Menyusun halaman daftar pesanan dan tombol untuk memfilter pesanan.
     return ft.View(
         route="/pesanan-masuk", bgcolor=KREM,
         appbar=ft.AppBar(title=ft.Text("Toko: Layar Padang", color=TEKS), bgcolor=KREM,

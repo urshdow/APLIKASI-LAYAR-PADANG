@@ -13,6 +13,7 @@ REDUP = "#81766F"
 
 def tampilkan_laporan_penjualan(page, pengguna):
     service = PaymentService()
+    # Mengambil angka ringkasan untuk ditampilkan pada laporan.
     analitik = service.ambil_analitik(pengguna)
     pesan = ft.Text(size=12, color=HIJAU)
 
@@ -38,6 +39,7 @@ def tampilkan_laporan_penjualan(page, pengguna):
             ], spacing=5)
         )
 
+    # Menyusun kartu ringkasan penjualan dan tombol ekspor laporan.
     return ft.View(
         route="/laporan-penjualan", bgcolor=KREM,
         appbar=ft.AppBar(title=ft.Text("Toko: Layar Padang", color=TEKS), bgcolor=KREM,
