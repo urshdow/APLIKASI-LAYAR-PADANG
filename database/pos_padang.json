@@ -30,7 +30,7 @@
       "deskripsi": "Rendang khas Padang",
       "kategori": "Makanan",
       "gambar": "Menu/rendang.jpg",
-      "stok": 47
+      "stok": 46
     },
     {
       "id": 2,
@@ -84,7 +84,7 @@
       "deskripsi": "Dendeng sapi batokok khas Padang",
       "kategori": "Makanan",
       "gambar": "Menu/dendengbatokok.jpg",
-      "stok": 50
+      "stok": 49
     },
     {
       "id": 8,
@@ -93,7 +93,7 @@
       "deskripsi": "Minuman es campur segar",
       "kategori": "Minuman",
       "gambar": "Menu/escampur.jpg",
-      "stok": 50
+      "stok": 48
     },
     {
       "id": 9,
@@ -102,7 +102,7 @@
       "deskripsi": "Jeruk segar dingin",
       "kategori": "Minuman",
       "gambar": "Menu/esjeruk.jpg",
-      "stok": 50
+      "stok": 48
     },
     {
       "id": 10,
@@ -147,7 +147,7 @@
       "deskripsi": "Gulai tunjang dengan kuah santan",
       "kategori": "Makanan",
       "gambar": "Menu/gulaitunjang.jpg",
-      "stok": 50
+      "stok": 48
     },
     {
       "id": 15,
@@ -201,7 +201,7 @@
       "deskripsi": "Perkedel kentang",
       "kategori": "Pelengkap",
       "gambar": "Menu/perkedel.jpg",
-      "stok": 50
+      "stok": 49
     },
     {
       "id": 21,
@@ -298,17 +298,17 @@
     {
       "id": 1,
       "nomor_meja": 1,
-      "status": "kosong"
+      "status": "terisi"
     },
     {
       "id": 2,
       "nomor_meja": 2,
-      "status": "kosong"
+      "status": "terisi"
     },
     {
       "id": 3,
       "nomor_meja": 3,
-      "status": "kosong"
+      "status": "terisi"
     },
     {
       "id": 4,
@@ -318,7 +318,7 @@
     {
       "id": 5,
       "nomor_meja": 5,
-      "status": "kosong"
+      "status": "terisi"
     },
     {
       "id": 6,
@@ -478,6 +478,46 @@
       "status": "selesai",
       "sumber": "pembeli",
       "metode_pembayaran": "qris"
+    },
+    {
+      "id": 16,
+      "user_id": 1,
+      "table_id": 5,
+      "tanggal": "2026-12-12 19:00:51",
+      "total_harga": 42000,
+      "status": "diproses",
+      "sumber": "pembeli",
+      "metode_pembayaran": "qris"
+    },
+    {
+      "id": 17,
+      "user_id": 1,
+      "table_id": 2,
+      "tanggal": "2026-12-13 09:33:20",
+      "total_harga": 33000,
+      "status": "diproses",
+      "sumber": "pembeli",
+      "metode_pembayaran": "qris"
+    },
+    {
+      "id": 18,
+      "user_id": 1,
+      "table_id": 1,
+      "tanggal": "2026-12-13 19:35:26",
+      "total_harga": 42000,
+      "status": "diproses",
+      "sumber": "pembeli",
+      "metode_pembayaran": "qris"
+    },
+    {
+      "id": 19,
+      "user_id": 1,
+      "table_id": 3,
+      "tanggal": "2026-12-18 08:47:03",
+      "total_harga": 38000,
+      "status": "diproses",
+      "sumber": "pembeli",
+      "metode_pembayaran": "tunai"
     }
   ],
   "order_details": [
@@ -613,6 +653,69 @@
       "menu_id": 1,
       "jumlah": 1,
       "subtotal": 30000
+    },
+    {
+      "id": 20,
+      "order_id": 16,
+      "menu_id": 7,
+      "jumlah": 1,
+      "subtotal": 30000
+    },
+    {
+      "id": 21,
+      "order_id": 16,
+      "menu_id": 8,
+      "jumlah": 1,
+      "subtotal": 12000
+    },
+    {
+      "id": 22,
+      "order_id": 17,
+      "menu_id": 14,
+      "jumlah": 1,
+      "subtotal": 25000
+    },
+    {
+      "id": 23,
+      "order_id": 17,
+      "menu_id": 9,
+      "jumlah": 1,
+      "subtotal": 8000
+    },
+    {
+      "id": 24,
+      "order_id": 18,
+      "menu_id": 14,
+      "jumlah": 1,
+      "subtotal": 25000
+    },
+    {
+      "id": 25,
+      "order_id": 18,
+      "menu_id": 8,
+      "jumlah": 1,
+      "subtotal": 12000
+    },
+    {
+      "id": 26,
+      "order_id": 18,
+      "menu_id": 20,
+      "jumlah": 1,
+      "subtotal": 5000
+    },
+    {
+      "id": 27,
+      "order_id": 19,
+      "menu_id": 1,
+      "jumlah": 1,
+      "subtotal": 30000
+    },
+    {
+      "id": 28,
+      "order_id": 19,
+      "menu_id": 9,
+      "jumlah": 1,
+      "subtotal": 8000
     }
   ],
   "payments": [
@@ -697,8 +800,8 @@
   "next_ids": {
     "users": 4,
     "menus": 31,
-    "orders": 16,
-    "order_details": 20,
+    "orders": 20,
+    "order_details": 29,
     "payments": 12
   }
 }
