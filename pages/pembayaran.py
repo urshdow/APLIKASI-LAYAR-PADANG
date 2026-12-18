@@ -3,6 +3,8 @@ import flet as ft
 from services.order_service import OrderService
 from services.payment_service import PaymentService
 
+# Halaman pembayaran penjual: memilih pesanan selesai dan mencatat uang yang diterima.
+
 
 def tampilkan_pembayaran(page, pengguna):
 
@@ -11,12 +13,14 @@ def tampilkan_pembayaran(page, pengguna):
 
     daftar_pesanan = order_service.ambil_semua_pesanan(pengguna)
 
+    # Hanya menampilkan pesanan yang selesai dan belum dibayar.
     pesanan_selesai = [
         p for p in daftar_pesanan
         if p[5] == "selesai"
         and payment_service.ambil_status_pembayaran(p[0]) != "berhasil"
     ]
 
+    # Pilihan pesanan yang akan dibayar.
     pilihan_pesanan = ft.Dropdown(
         label="Pilih Pesanan",
         options=[
@@ -46,6 +50,7 @@ def tampilkan_pembayaran(page, pengguna):
     tampilan_qris = ft.Image(src="qris.jpeg", width=180, height=180,
                             fit=ft.BoxFit.CONTAIN, visible=False)
 
+    # Mengisi metode dan nominal pembayaran sesuai pesanan yang dipilih.
     def pilih_pesanan(e):
         try:
             order_id = int(pilihan_pesanan.value)
@@ -70,6 +75,7 @@ def tampilkan_pembayaran(page, pengguna):
     def rupiah(angka):
         return f"Rp{angka:,}".replace(",", ".")
 
+    # Memeriksa pembayaran lalu menyimpan hasilnya.
     def proses_pembayaran(e):
 
         if not pilihan_pesanan.value:

@@ -2,6 +2,8 @@ import flet as ft
 from services.menu_service import MenuService
 from services.order_service import OrderService
 
+# Halaman utama penjual, berisi ringkasan dan pintasan ke fitur penjual.
+
 
 MARUN = "#970909"
 KREM = "#F8F5EF"
@@ -16,6 +18,7 @@ def tampilkan_beranda_penjual(page, pengguna, logout):
     pesanan = order_service.ambil_semua_pesanan(pengguna)
     aktif = sum(1 for item in pesanan if item[5] in ("menunggu", "diproses"))
 
+    # Membuat tombol yang membuka halaman pilihan.
     def pintasan(label, icon, route):
         return ft.Container(
             expand=True, on_click=lambda e: page.navigate(route),

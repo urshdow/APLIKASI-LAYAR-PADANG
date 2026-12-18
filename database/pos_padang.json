@@ -51,7 +51,7 @@
       "deskripsi": "Rendang khas Padang",
       "kategori": "Makanan",
       "gambar": "Menu/rendang.jpg",
-      "stok": 42
+      "stok": 41
     },
     {
       "id": 2,
@@ -123,7 +123,7 @@
       "deskripsi": "Jeruk segar dingin",
       "kategori": "Minuman",
       "gambar": "Menu/esjeruk.jpg",
-      "stok": 50
+      "stok": 49
     },
     {
       "id": 10,
@@ -319,7 +319,7 @@
     {
       "id": 1,
       "nomor_meja": 1,
-      "status": "kosong"
+      "status": "terisi"
     },
     {
       "id": 2,
@@ -551,6 +551,16 @@
       "sumber": "kasir",
       "nama_pelanggan": "Pembeli Kasir",
       "metode_pembayaran": "tunai"
+    },
+    {
+      "id": 21,
+      "user_id": 1,
+      "table_id": 1,
+      "tanggal": "2026-12-18 09:15:11",
+      "total_harga": 38000,
+      "status": "menunggu",
+      "sumber": "pembeli",
+      "metode_pembayaran": "tunai"
     }
   ],
   "order_details": [
@@ -721,6 +731,20 @@
       "menu_id": 1,
       "jumlah": 1,
       "subtotal": 30000
+    },
+    {
+      "id": 25,
+      "order_id": 21,
+      "menu_id": 1,
+      "jumlah": 1,
+      "subtotal": 30000
+    },
+    {
+      "id": 26,
+      "order_id": 21,
+      "menu_id": 9,
+      "jumlah": 1,
+      "subtotal": 8000
     }
   ],
   "payments": [
@@ -819,8 +843,8 @@
   "next_ids": {
     "users": 7,
     "menus": 31,
-    "orders": 21,
-    "order_details": 25,
+    "orders": 22,
+    "order_details": 27,
     "payments": 14
   }
 }

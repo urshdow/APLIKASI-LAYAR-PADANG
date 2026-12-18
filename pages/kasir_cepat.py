@@ -3,6 +3,8 @@ from services.menu_service import MenuService
 from services.order_service import OrderService
 from services.payment_service import PaymentService
 
+# Halaman kasir cepat: penjual memilih menu, menerima pembayaran, dan menyimpan transaksi.
+
 
 MARUN = "#970909"
 KREM = "#F8F5EF"
@@ -29,13 +31,16 @@ def tampilkan_kasir_cepat(page, pengguna):
     qris_image = ft.Image(src="qris.jpeg", width=160, height=180,
                         fit=ft.BoxFit.CONTAIN, visible=False)
 
+    # Mengubah angka menjadi tulisan berformat rupiah.
     def rupiah(n):
         return f"Rp {n:,}".replace(",", ".")
 
+    # Menghitung jumlah tagihan dari isi keranjang kasir.
     def total_cart():
         prices = {row[0]: row[2] for row in menus}
         return sum(prices.get(mid, 0) * count for mid, count in cart.items())
 
+    # Menampilkan daftar menu yang cocok dengan pencarian.
     def render_products(e=None, update=True):
         products.controls.clear()
         query = (search.value or "").strip().lower()
@@ -72,6 +77,7 @@ def tampilkan_kasir_cepat(page, pengguna):
         if update:
             page.update()
 
+    # Memperbarui isi keranjang dan total tagihan yang terlihat.
     def render_cart():
         cart_view.controls.clear()
         price_map = {row[0]: row[2] for row in menus}
@@ -85,6 +91,7 @@ def tampilkan_kasir_cepat(page, pengguna):
         if selected_method["value"] == "qris":
             amount.value = str(total_cart()) if cart else ""
 
+    # Menambah atau mengurangi jumlah menu di keranjang kasir.
     def change(mid, delta):
         new_count = cart.get(mid, 0) + delta
         stock = menu_service.ambil_stok_menu(mid)
@@ -96,6 +103,7 @@ def tampilkan_kasir_cepat(page, pengguna):
 
     search.on_change = render_products
 
+    # Menyimpan pilihan tunai atau QRIS.
     def choose_method(method):
         selected_method["value"] = method
         amount.value = str(total_cart()) if method == "qris" and cart else ""
@@ -121,6 +129,7 @@ def tampilkan_kasir_cepat(page, pengguna):
                         ft.Icon(ft.Icons.RADIO_BUTTON_UNCHECKED, color=REDUP)])
     )
 
+    # Memeriksa pembayaran dan mencatat transaksi kasir.
     def complete_sale(e):
         if not cart:
             message.value = "Pilih menu terlebih dahulu."

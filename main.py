@@ -61,6 +61,7 @@ def main(page: ft.Page):
     }
 
     # Setelah login berhasil
+    # FITUR FOTO 1: setelah login, arahkan pembeli atau penjual ke berandanya.
     def setelah_login(pengguna):
 
         sesi["pengguna"] = pengguna
@@ -86,6 +87,7 @@ def main(page: ft.Page):
 
         page.views.clear()
 
+        # FOTO 1: rute login dan tautan ke registrasi.
         # LOGIN
         if halaman in ("/", "/login"):
 
@@ -97,6 +99,7 @@ def main(page: ft.Page):
                 )
             )
 
+        # FOTO 2: rute pendaftaran akun.
         # REGISTER
         elif halaman == "/register":
 
@@ -104,6 +107,7 @@ def main(page: ft.Page):
                 tampilkan_register(page)
             )
 
+        # FOTO 3: rute beranda dengan menu, pencarian, kategori, dan keranjang.
         # BERANDA PEMBELI
         elif halaman == "/pembeli":
 
@@ -122,6 +126,7 @@ def main(page: ft.Page):
                 )
             )
 
+        # FOTO 4: rute keranjang pembeli.
         # KERANJANG
         elif halaman == "/keranjang":
 
@@ -139,6 +144,7 @@ def main(page: ft.Page):
                 )
             )
 
+        # FOTO 5: rute checkout dan pembayaran pembeli.
         # CHECKOUT
         elif halaman == "/checkout":
 
@@ -156,6 +162,7 @@ def main(page: ft.Page):
                 )
             )
 
+        # FOTO 6: rute status dan riwayat pesanan pembeli.
         # STATUS PESANAN
         elif halaman == "/status-pesanan":
 

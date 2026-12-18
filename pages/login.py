@@ -2,11 +2,15 @@
 import flet as ft
 from services.auth_service import AuthService
 
+# Halaman login: pengguna memasukkan username dan password untuk masuk ke aplikasi.
 
+
+# Bagian utama halaman login.
 def tampilkan_login(page, setelah_login, buka_register):
 
     auth = AuthService()
 
+    # Kolom untuk memasukkan username.
     username = ft.TextField(
         label="Username",
         width=300,
@@ -14,6 +18,7 @@ def tampilkan_login(page, setelah_login, buka_register):
         prefix_icon=ft.Icons.PERSON_OUTLINE
     )
 
+    # Kolom password dengan tombol untuk melihat atau menyembunyikan isinya.
     password = ft.TextField(
         label="Password",
         password=True,
@@ -25,6 +30,7 @@ def tampilkan_login(page, setelah_login, buka_register):
 
     pesan = ft.Text()
 
+    # Memeriksa isian, mencocokkan akun, dan menampilkan hasil login.
     def proses_login(e):
 
         nama_user = username.value.strip()
@@ -49,6 +55,7 @@ def tampilkan_login(page, setelah_login, buka_register):
 
         setelah_login(pengguna)
 
+    # Membuat tampilan halaman login dan tautan menuju pendaftaran.
     return ft.View(
         route="/login",
 
