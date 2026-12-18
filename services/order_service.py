@@ -10,7 +10,6 @@ class OrderService:
     def __init__(self):
         self.db = Database()
 
-    # Ambil daftar meja yang masih kosong
     def ambil_meja_tersedia(self):
         data = self.db.baca_data()
         # Perbarui status meja dulu kalau ada yang berubah
@@ -19,7 +18,6 @@ class OrderService:
         return [(m["id"], m["nomor_meja"], m["status"])
                 for m in data["tables"] if m["status"] == "kosong"]
 
-    # Buat pesanan baru dari pembeli (pakai nomor meja)
     def buat_pesanan(self, pengguna, table_id, keranjang, metode_pembayaran="tunai"):
         # Pastikan yang pesan adalah pembeli
         if pengguna is None or pengguna.role != "pembeli":
@@ -159,7 +157,6 @@ class OrderService:
         # Urutkan dari pesanan terbaru
         return sorted(rows, reverse=True, key=lambda row: row[0])
 
-    # Ambil riwayat pesanan milik pembeli yang sedang login
     def ambil_pesanan_pembeli(self, pengguna):
         if pengguna is None or pengguna.role != "pembeli":
             print("Akses ditolak! Hanya pembeli yang boleh melihat riwayat pesanan.")
@@ -183,7 +180,6 @@ class OrderService:
         return [(menus[d["menu_id"]]["nama_menu"], d["jumlah"], d["subtotal"])
                 for d in data["order_details"] if d["order_id"] == order_id and d["menu_id"] in menus]
 
-    # Ambil rincian menu pada pesanan milik pembeli itu sendiri
     def ambil_detail_pesanan_pembeli(self, pengguna, order_id):
         if pengguna is None or pengguna.role != "pembeli":
             return []

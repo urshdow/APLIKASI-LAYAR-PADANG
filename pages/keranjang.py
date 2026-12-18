@@ -1,6 +1,8 @@
 import flet as ft
 from services.menu_service import MenuService
 
+# Keranjang pembeli: menampilkan menu pilihan, jumlah item, subtotal, dan tombol checkout.
+
 
 MARUN = "#970909"
 KREM = "#F8F5EF"
@@ -8,6 +10,7 @@ TEKS = "#2C2622"
 REDUP = "#81766F"
 
 
+# Bagian utama halaman keranjang.
 def tampilkan_keranjang(page, pengguna, keranjang):
     menu_service = MenuService()
     menus = {item[0]: item for item in menu_service.ambil_semua_menu()}
@@ -24,6 +27,7 @@ def tampilkan_keranjang(page, pengguna, keranjang):
     def rupiah(n):
         return f"Rp {n:,}".replace(",", ".")
 
+    # Menampilkan isi keranjang dan menghitung jumlah serta subtotal.
     def render(update=True):
         daftar_item.controls.clear()
         subtotal = 0
@@ -81,6 +85,7 @@ def tampilkan_keranjang(page, pengguna, keranjang):
             page.update()
 
     render(update=False)
+    # Menampilkan halaman keranjang, ringkasan, tombol kembali, dan tombol checkout.
     return ft.View(
         route="/keranjang", bgcolor=KREM,
         appbar=ft.AppBar(title=ft.Text("Halo, " + pengguna.nama, color=TEKS), bgcolor=KREM),

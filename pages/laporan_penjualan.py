@@ -1,6 +1,8 @@
 import flet as ft
 from services.payment_service import PaymentService
 
+# Halaman laporan penjualan: menampilkan ringkasan dan menyediakan ekspor CSV.
+
 
 MARUN = "#970909"
 KREM = "#F8F5EF"
@@ -11,17 +13,21 @@ REDUP = "#81766F"
 
 def tampilkan_laporan_penjualan(page, pengguna):
     service = PaymentService()
+    # Mengambil angka ringkasan untuk ditampilkan pada laporan.
     analitik = service.ambil_analitik(pengguna)
     pesan = ft.Text(size=12, color=HIJAU)
 
+    # Mengubah angka menjadi tulisan berformat rupiah.
     def rupiah(angka):
         return f"Rp {angka:,}".replace(",", ".")
 
+    # Menyimpan laporan penjualan ke file CSV.
     def ekspor(e):
         path = service.ekspor_laporan_csv(pengguna)
         pesan.value = f"Laporan tersimpan: {path}" if path else "Ekspor gagal."
         page.update()
 
+    # Membuat kartu ringkasan seperti total penjualan dan jumlah pesanan.
     def kartu_ringkas(judul, nilai, keterangan, warna=MARUN):
         return ft.Container(
             expand=True, padding=14, border_radius=10, bgcolor="#FFFFFF",
@@ -33,6 +39,7 @@ def tampilkan_laporan_penjualan(page, pengguna):
             ], spacing=5)
         )
 
+    # Menyusun kartu ringkasan penjualan dan tombol ekspor laporan.
     return ft.View(
         route="/laporan-penjualan", bgcolor=KREM,
         appbar=ft.AppBar(title=ft.Text("Toko: Layar Padang", color=TEKS), bgcolor=KREM,

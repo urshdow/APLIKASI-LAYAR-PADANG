@@ -2,11 +2,15 @@
 import flet as ft
 from services.user_service import UserService
 
+# Halaman pendaftaran pembeli untuk mengisi data dan membuat akun baru.
 
+
+# Bagian utama halaman pendaftaran.
 def tampilkan_register(page):
 
     user_service = UserService()
 
+    # Kolom data akun: nama, username, password, dan konfirmasi password.
     nama = ft.TextField(
         label="Nama Lengkap",
         width=300,
@@ -37,6 +41,7 @@ def tampilkan_register(page):
 
     pesan = ft.Text()
 
+    # Memeriksa data, membuat akun pembeli, dan menampilkan pesan hasil.
     def proses_register(e):
 
         nama_user = nama.value.strip()
@@ -95,6 +100,7 @@ def tampilkan_register(page):
 
         page.update()
 
+    # Tombol untuk mengirim data pendaftaran.
     tombol_daftar = ft.Button(
         "Buat akun",
         width=300,
@@ -105,6 +111,7 @@ def tampilkan_register(page):
         )
     )
 
+    # Membuat tampilan pendaftaran dan tautan kembali ke login.
     return ft.View(
         route="/register",
 

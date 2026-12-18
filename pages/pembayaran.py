@@ -3,6 +3,8 @@ import flet as ft
 from services.order_service import OrderService
 from services.payment_service import PaymentService
 
+# Halaman pembayaran penjual: memilih pesanan selesai dan mencatat uang yang diterima.
+
 
 def tampilkan_pembayaran(page, pengguna):
 
@@ -11,12 +13,14 @@ def tampilkan_pembayaran(page, pengguna):
 
     daftar_pesanan = order_service.ambil_semua_pesanan(pengguna)
 
+    # Hanya menampilkan pesanan yang selesai dan belum dibayar.
     pesanan_selesai = [
         p for p in daftar_pesanan
         if p[5] == "selesai"
         and payment_service.ambil_status_pembayaran(p[0]) != "berhasil"
     ]
 
+    # Pilihan pesanan yang akan dibayar.
     pilihan_pesanan = ft.Dropdown(
         label="Pilih Pesanan",
         options=[
@@ -28,6 +32,7 @@ def tampilkan_pembayaran(page, pengguna):
         ]
     )
 
+    # Metode pembayaran yang tercatat pada pesanan terpilih.
     metode_pembayaran = ft.Dropdown(
         label="Metode Pembayaran",
         disabled=True,
@@ -36,6 +41,7 @@ def tampilkan_pembayaran(page, pengguna):
             ft.DropdownOption(key="qris", text="QRIS")
         ]
     )
+    # Kolom nominal uang yang diterima kasir.
     jumlah_bayar = ft.TextField(
         label="Jumlah Uang Dibayarkan",
         keyboard_type=ft.KeyboardType.NUMBER
@@ -43,9 +49,11 @@ def tampilkan_pembayaran(page, pengguna):
 
     pesan = ft.Text()
     rincian = ft.Column(spacing=8, horizontal_alignment=ft.CrossAxisAlignment.STRETCH)
+    # Gambar QRIS yang ditampilkan jika metode pesanan adalah QRIS.
     tampilan_qris = ft.Image(src="qris.jpeg", width=180, height=180,
                             fit=ft.BoxFit.CONTAIN, visible=False)
 
+    # Mengisi metode dan nominal pembayaran sesuai pesanan yang dipilih.
     def pilih_pesanan(e):
         try:
             order_id = int(pilihan_pesanan.value)
@@ -70,6 +78,7 @@ def tampilkan_pembayaran(page, pengguna):
     def rupiah(angka):
         return f"Rp{angka:,}".replace(",", ".")
 
+    # Memeriksa pembayaran lalu menyimpan hasilnya.
     def proses_pembayaran(e):
 
         if not pilihan_pesanan.value:
@@ -132,6 +141,7 @@ def tampilkan_pembayaran(page, pengguna):
 
     tombol_proses.on_click = proses_pembayaran
 
+    # Menyusun halaman pembayaran penjual dan menampilkan hasil transaksi.
     return ft.View(
         route="/pembayaran",
 
