@@ -55,11 +55,14 @@ def tampilkan_checkout(page, pengguna, keranjang):
         border=ft.Border.all(1, "#E8DED3"),
         content=ft.Column([
             ft.Text("Pembayaran QRIS", size=15, weight=ft.FontWeight.BOLD, color=TEKS),
-            ft.Image(src="qris.jpeg", width=250, height=300, fit=ft.BoxFit.CONTAIN),
+            ft.Image(src="qris.jpeg", width=300, height=360, fit=ft.BoxFit.CONTAIN),
             ft.Text("Pindai kode dengan aplikasi pembayaran", size=11, color=REDUP),
             ft.Text(rupiah(total), size=23, weight=ft.FontWeight.BOLD, color=MARUN)
         ], horizontal_alignment=ft.CrossAxisAlignment.CENTER, spacing=8)
     )
+
+    indikator_tunai = ft.Icon(ft.Icons.RADIO_BUTTON_CHECKED, color=MARUN)
+    indikator_qris = ft.Icon(ft.Icons.RADIO_BUTTON_UNCHECKED, color=REDUP)
 
     def pilih_metode(nama):
         metode["value"] = nama
@@ -67,6 +70,16 @@ def tampilkan_checkout(page, pengguna, keranjang):
         kartu_tunai.bgcolor = "#F6E8E6" if nama == "tunai" else "#FFFFFF"
         kartu_qris.border = ft.Border.all(2, MARUN if nama == "qris" else "#E8DED3")
         kartu_qris.bgcolor = "#F6E8E6" if nama == "qris" else "#FFFFFF"
+        indikator_tunai.icon = (
+            ft.Icons.RADIO_BUTTON_CHECKED if nama == "tunai"
+            else ft.Icons.RADIO_BUTTON_UNCHECKED
+        )
+        indikator_tunai.color = MARUN if nama == "tunai" else REDUP
+        indikator_qris.icon = (
+            ft.Icons.RADIO_BUTTON_CHECKED if nama == "qris"
+            else ft.Icons.RADIO_BUTTON_UNCHECKED
+        )
+        indikator_qris.color = MARUN if nama == "qris" else REDUP
         qris_panel.visible = nama == "qris"
         page.update()
 
@@ -76,8 +89,8 @@ def tampilkan_checkout(page, pengguna, keranjang):
         content=ft.Row([
             ft.Icon(ft.Icons.PAYMENTS_OUTLINED, color=MARUN),
             ft.Column([ft.Text("Tunai", weight=ft.FontWeight.BOLD, color=TEKS),
-                       ft.Text("Bayar menggunakan uang tunai", size=10, color=REDUP)], spacing=3, expand=True),
-            ft.Icon(ft.Icons.RADIO_BUTTON_CHECKED, color=MARUN)
+                        ft.Text("Bayar menggunakan uang tunai", size=10, color=REDUP)], spacing=3, expand=True),
+            indikator_tunai
         ])
     )
     kartu_qris = ft.Container(
@@ -86,15 +99,15 @@ def tampilkan_checkout(page, pengguna, keranjang):
         content=ft.Row([
             ft.Icon(ft.Icons.QR_CODE_2, color=MARUN),
             ft.Column([ft.Text("QRIS", weight=ft.FontWeight.BOLD, color=TEKS),
-                       ft.Text("Pindai dengan aplikasi pembayaran", size=10, color=REDUP)], spacing=3, expand=True),
-            ft.Icon(ft.Icons.RADIO_BUTTON_UNCHECKED, color=REDUP)
+                        ft.Text("Pindai dengan aplikasi pembayaran", size=10, color=REDUP)], spacing=3, expand=True),
+            indikator_qris
         ])
     )
 
     tombol_buat = ft.Button(
         "Konfirmasi Pesanan", icon=ft.Icons.CHECK,
         style=ft.ButtonStyle(bgcolor=MARUN, color="#FFFFFF",
-                             shape=ft.RoundedRectangleBorder(radius=13), padding=14)
+                            shape=ft.RoundedRectangleBorder(radius=13), padding=14)
     )
 
     def konfirmasi(e):
@@ -155,9 +168,10 @@ def tampilkan_checkout(page, pengguna, keranjang):
             ft.Row([
                 pilihan_meja,
                 ft.IconButton(ft.Icons.REFRESH, tooltip="Perbarui meja",
-                              on_click=perbarui_meja)
+                            on_click=perbarui_meja)
             ], vertical_alignment=ft.CrossAxisAlignment.CENTER),
             tombol_buat,
             status
-        ], spacing=12, scroll=ft.ScrollMode.AUTO, expand=True)]
+        ], spacing=12, scroll=ft.ScrollMode.AUTO, expand=True,
+            horizontal_alignment=ft.CrossAxisAlignment.STRETCH)]
     )

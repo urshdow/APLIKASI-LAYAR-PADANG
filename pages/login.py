@@ -10,7 +10,7 @@ def tampilkan_login(page, setelah_login, buka_register):
     username = ft.TextField(
         label="Username",
         width=300,
-        border_radius=12,
+        border_radius=10,
         prefix_icon=ft.Icons.PERSON_OUTLINE
     )
 
@@ -19,7 +19,7 @@ def tampilkan_login(page, setelah_login, buka_register):
         password=True,
         can_reveal_password=True,
         width=300,
-        border_radius=12,
+        border_radius=10,
         prefix_icon=ft.Icons.LOCK_OUTLINE
     )
 
@@ -53,7 +53,7 @@ def tampilkan_login(page, setelah_login, buka_register):
         route="/login",
 
         appbar=ft.AppBar(
-            title=ft.Text("POS Padang")
+            title=ft.Text("Layar Padang")
         ),
 
         controls=[
@@ -61,8 +61,8 @@ def tampilkan_login(page, setelah_login, buka_register):
                 controls=[
                     ft.Container(
                         width=360,
-                        padding=28,
-                        border_radius=22,
+                        padding=15,
+                        border_radius=10,
                         bgcolor="#FFFFFF",
                         shadow=ft.BoxShadow(
                             blur_radius=24, spread_radius=1,
@@ -71,12 +71,12 @@ def tampilkan_login(page, setelah_login, buka_register):
                         content=ft.Column(
                             controls=[
                                 ft.Container(
-                                    width=64, height=64, border_radius=32,
+                                    width=64, height=64, border_radius=10,
                                     bgcolor="#F7E9E2",
                                     alignment=ft.Alignment.CENTER,
                                     content=ft.Text("🍲", size=30)
                                 ),
-                                ft.Text("RUMAH MAKAN PADANG", size=13,
+                                ft.Text("LAYAR PADANG", size=13,
                                         color="#8B2525", weight=ft.FontWeight.BOLD),
                                 ft.Text("Selamat datang", size=28,
                                         weight=ft.FontWeight.BOLD, color="#292321"),
@@ -87,8 +87,8 @@ def tampilkan_login(page, setelah_login, buka_register):
                                         on_click=proses_login,
                                         style=ft.ButtonStyle(
                                             bgcolor="#8B2525", color="#FFFFFF",
-                                            shape=ft.RoundedRectangleBorder(radius=12),
-                                            padding=16
+                                            shape=ft.RoundedRectangleBorder(radius=10),
+                                            padding=15
                                         )),
                                 pesan,
                                 ft.Divider(),
@@ -98,7 +98,7 @@ def tampilkan_login(page, setelah_login, buka_register):
                                             style=ft.ButtonStyle(color="#8B2525"))
                             ],
                             horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                            spacing=14
+                            spacing=10
                         )
                     )
                 ],

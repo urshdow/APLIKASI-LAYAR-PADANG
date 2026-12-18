@@ -13,7 +13,7 @@ REDUP = "#81766F"
 def tampilkan_status_pesanan(page, pengguna):
     order_service = OrderService()
     payment_service = PaymentService()
-    daftar_pesanan = ft.Column(spacing=12)
+    daftar_pesanan = ft.Column(spacing=10)
 
     def rupiah(angka):
         return f"Rp {angka:,}".replace(",", ".")
@@ -22,7 +22,7 @@ def tampilkan_status_pesanan(page, pengguna):
         warna = HIJAU if selesai else MARUN if aktif else "#E4E1DE"
         warna_teks = HIJAU if selesai else MARUN if aktif else REDUP
         return ft.Column([
-            ft.Container(width=17, height=17, border_radius=9, bgcolor=warna),
+            ft.Container(width=17, height=17, border_radius=10, bgcolor=warna),
             ft.Text(label, size=10, color=warna_teks, text_align=ft.TextAlign.CENTER)
         ], horizontal_alignment=ft.CrossAxisAlignment.CENTER, spacing=4, expand=True)
 
@@ -31,7 +31,7 @@ def tampilkan_status_pesanan(page, pengguna):
         rows = order_service.ambil_pesanan_pembeli(pengguna)
         if not rows:
             daftar_pesanan.controls.append(ft.Container(
-                padding=24, border_radius=16, bgcolor="#FFFFFF",
+                padding=24, border_radius=10, bgcolor="#FFFFFF",
                 content=ft.Text("Belum ada pesanan. Pesananmu akan muncul di sini.", color=REDUP)
             ))
         for order_id, nomor_meja, tanggal, total, status in rows:
@@ -53,13 +53,13 @@ def tampilkan_status_pesanan(page, pengguna):
                                 weight=ft.FontWeight.BOLD, color=TEKS),
                         ft.Container(expand=True),
                         ft.Container(padding=ft.Padding.symmetric(horizontal=10, vertical=5),
-                                     border_radius=10, bgcolor=warna_badge,
-                                     content=ft.Text("Pesanan Selesai" if status_selesai else "Masuk",
-                                                     size=11, color=warna_teks,
-                                                     weight=ft.FontWeight.BOLD))
+                                    border_radius=10, bgcolor=warna_badge,
+                                    content=ft.Text("Pesanan Selesai" if status_selesai else "Masuk",
+                                                    size=11, color=warna_teks,
+                                                    weight=ft.FontWeight.BOLD))
                     ]),
                     ft.Row([
-                        ft.Text("Warung Padang Sederhana", size=12, color=TEKS),
+                        ft.Text("Layar Padang", size=12, color=TEKS),
                         ft.Container(expand=True),
                         ft.Text(f"{metode.upper()} · {tanggal_singkat}", size=10, color=REDUP)
                     ]),
@@ -89,11 +89,11 @@ def tampilkan_status_pesanan(page, pengguna):
                     ft.Text("Pindai QRIS untuk membayar", size=12,
                             weight=ft.FontWeight.BOLD, color=TEKS),
                     ft.Image(src="qris.jpeg", width=190, height=220,
-                             fit=ft.BoxFit.CONTAIN)
+                            fit=ft.BoxFit.CONTAIN)
                 ])
             daftar_pesanan.controls.append(ft.Container(
-                padding=15, border_radius=18, bgcolor="#FFFFFF",
-                border=ft.Border.all(1, "#E8DED3"),
+                padding=15, border_radius=10, bgcolor="#FFFFFF",
+                border=ft.Border.all(3, "#E8DED3"),
                 content=ft.Column(card_controls, spacing=10)
             ))
         if update:
@@ -105,7 +105,7 @@ def tampilkan_status_pesanan(page, pengguna):
         appbar=ft.AppBar(
             title=ft.Text("Halo, " + pengguna.nama, color=TEKS), bgcolor=KREM,
             actions=[ft.IconButton(ft.Icons.REFRESH, tooltip="Perbarui",
-                                   on_click=perbarui_pesanan)]
+                                    on_click=perbarui_pesanan)]
         ),
         controls=[ft.Column([
             ft.Row([

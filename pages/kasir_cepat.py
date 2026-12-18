@@ -19,15 +19,15 @@ def tampilkan_kasir_cepat(page, pengguna):
     cart = {}
     selected_method = {"value": "tunai"}
     search = ft.TextField(hint_text="Cari menu...", prefix_icon=ft.Icons.SEARCH,
-                          border_radius=12, bgcolor="#FFFFFF")
-    products = ft.Column(spacing=9)
+                        border_radius=10, bgcolor="#FFFFFF")
+    products = ft.Column(spacing=9, horizontal_alignment=ft.CrossAxisAlignment.STRETCH)
     cart_view = ft.Column(spacing=5)
     total_text = ft.Text("Rp 0", size=20, color=MARUN, weight=ft.FontWeight.BOLD)
     amount = ft.TextField(label="Nominal diterima", keyboard_type=ft.KeyboardType.NUMBER)
-    customer_name = ft.TextField(label="Nama pelanggan (opsional)", border_radius=12)
+    customer_name = ft.TextField(label="Nama pelanggan (opsional)", border_radius=10)
     message = ft.Text(size=12, color=HIJAU)
     qris_image = ft.Image(src="qris.jpeg", width=160, height=180,
-                          fit=ft.BoxFit.CONTAIN, visible=False)
+                        fit=ft.BoxFit.CONTAIN, visible=False)
 
     def rupiah(n):
         return f"Rp {n:,}".replace(",", ".")
@@ -47,11 +47,11 @@ def tampilkan_kasir_cepat(page, pengguna):
             count = cart.get(mid, 0)
             image_path = menu_service.ambil_gambar_menu(mid)
             image = ft.Image(src=image_path, width=60, height=60,
-                             fit=ft.BoxFit.COVER, border_radius=12) if image_path else ft.Icon(
-                                 ft.Icons.RESTAURANT, color=MARUN, size=25)
+                            fit=ft.BoxFit.COVER, border_radius=10) if image_path else ft.Icon(
+                                ft.Icons.RESTAURANT, color=MARUN, size=25)
             products.controls.append(ft.Container(
-                padding=10, border_radius=15, bgcolor="#FFFFFF",
-                border=ft.Border.all(1, "#E8DED3"),
+                padding=10, border_radius=10, bgcolor="#FFFFFF",
+                border=ft.Border.all(3, "#E8DED3"),
                 content=ft.Row([
                     image,
                     ft.Column([
@@ -60,12 +60,12 @@ def tampilkan_kasir_cepat(page, pengguna):
                         ft.Text(rupiah(price), size=12, color=MARUN)
                     ], spacing=3, expand=True),
                     ft.IconButton(ft.Icons.REMOVE_CIRCLE_OUTLINE,
-                                  on_click=lambda e, item_id=mid: change(item_id, -1),
-                                  icon_color=MARUN),
+                                on_click=lambda e, item_id=mid: change(item_id, -1),
+                                icon_color=MARUN),
                     ft.Text(str(count), size=13, weight=ft.FontWeight.BOLD),
                     ft.IconButton(ft.Icons.ADD_SHOPPING_CART,
-                                  on_click=lambda e, item_id=mid: change(item_id, 1),
-                                  icon_color=MARUN, disabled=stock <= count)
+                                on_click=lambda e, item_id=mid: change(item_id, 1),
+                                icon_color=MARUN, disabled=stock <= count)
                 ], spacing=4)
             ))
         render_cart()
@@ -100,22 +100,22 @@ def tampilkan_kasir_cepat(page, pengguna):
         selected_method["value"] = method
         amount.value = str(total_cart()) if method == "qris" and cart else ""
         qris_image.visible = method == "qris"
-        cash_card.border = ft.Border.all(2, MARUN if method == "tunai" else "#E8DED3")
-        qris_card.border = ft.Border.all(2, MARUN if method == "qris" else "#E8DED3")
+        cash_card.border = ft.Border.all(3, MARUN if method == "tunai" else "#E8DED3")
+        qris_card.border = ft.Border.all(3, MARUN if method == "qris" else "#E8DED3")
         cash_card.bgcolor = "#F6E8E6" if method == "tunai" else "#FFFFFF"
         qris_card.bgcolor = "#F6E8E6" if method == "qris" else "#FFFFFF"
         page.update()
 
     cash_card = ft.Container(
         on_click=lambda e: choose_method("tunai"), padding=11,
-        border=ft.Border.all(2, MARUN), border_radius=13, bgcolor="#F6E8E6",
+        border=ft.Border.all(3, MARUN), border_radius=10, bgcolor="#F6E8E6",
         content=ft.Row([ft.Icon(ft.Icons.PAYMENTS_OUTLINED, color=MARUN),
                         ft.Text("Tunai", expand=True, color=TEKS, weight=ft.FontWeight.BOLD),
                         ft.Icon(ft.Icons.RADIO_BUTTON_CHECKED, color=MARUN)])
     )
     qris_card = ft.Container(
         on_click=lambda e: choose_method("qris"), padding=11,
-        border=ft.Border.all(1, "#E8DED3"), border_radius=13, bgcolor="#FFFFFF",
+        border=ft.Border.all(3, "#E8DED3"), border_radius=10, bgcolor="#FFFFFF",
         content=ft.Row([ft.Icon(ft.Icons.QR_CODE_2, color=MARUN),
                         ft.Text("QRIS", expand=True, color=TEKS, weight=ft.FontWeight.BOLD),
                         ft.Icon(ft.Icons.RADIO_BUTTON_UNCHECKED, color=REDUP)])
@@ -161,30 +161,31 @@ def tampilkan_kasir_cepat(page, pengguna):
     render_products(update=False)
     return ft.View(
         route="/kasir", bgcolor=KREM,
-        appbar=ft.AppBar(title=ft.Text("Toko: RM Padang", color=TEKS), bgcolor=KREM),
+        appbar=ft.AppBar(title=ft.Text("Toko: Layar Padang", color=TEKS), bgcolor=KREM),
         controls=[ft.Column([
             ft.Row([ft.IconButton(ft.Icons.ARROW_BACK, on_click=lambda e: page.navigate("/penjual")),
                     ft.Text("Kasir Cepat", size=18, weight=ft.FontWeight.BOLD, color=TEKS),
                     ft.Container(expand=True),
                     ft.IconButton(ft.Icons.RECEIPT_LONG, tooltip="Pembayaran pesanan",
-                                  on_click=lambda e: page.navigate("/pembayaran"))]),
+                                on_click=lambda e: page.navigate("/pembayaran"))]),
             customer_name,
             search,
             products,
-            ft.Container(padding=14, border_radius=16, bgcolor="#FFFFFF",
-                         border=ft.Border.all(1, "#E8DED3"),
-                         content=ft.Column([
-                             ft.Text("Keranjang Kasir", size=15, weight=ft.FontWeight.BOLD, color=TEKS),
-                             cart_view,
-                             ft.Row([ft.Text("Total", color=REDUP), ft.Container(expand=True), total_text]),
-                             ft.Text("Metode Bayar", size=13, weight=ft.FontWeight.BOLD, color=TEKS),
-                             cash_card, qris_card,
-                             ft.Row([qris_image, amount], alignment=ft.MainAxisAlignment.CENTER),
-                             ft.Button("Selesaikan Pembayaran", icon=ft.Icons.CHECK,
-                                       on_click=complete_sale,
-                                       style=ft.ButtonStyle(bgcolor=MARUN, color="#FFFFFF",
-                                                            shape=ft.RoundedRectangleBorder(radius=12), padding=13)),
-                             message
-                         ], spacing=8)),
-        ], spacing=10, scroll=ft.ScrollMode.AUTO, expand=True)]
+            ft.Container(padding=14, border_radius=10, bgcolor="#FFFFFF",
+                        border=ft.Border.all(3, "#E8DED3"),
+                        content=ft.Column([
+                            ft.Text("Keranjang Kasir", size=15, weight=ft.FontWeight.BOLD, color=TEKS),
+                            cart_view,
+                            ft.Row([ft.Text("Total", color=REDUP), ft.Container(expand=True), total_text]),
+                            ft.Text("Metode Bayar", size=13, weight=ft.FontWeight.BOLD, color=TEKS),
+                            cash_card, qris_card,
+                            ft.Row([qris_image, amount], alignment=ft.MainAxisAlignment.CENTER),
+                            ft.Button("Selesaikan Pembayaran", icon=ft.Icons.CHECK,
+                                        on_click=complete_sale,
+                                        style=ft.ButtonStyle(bgcolor=MARUN, color="#FFFFFF",
+                                                            shape=ft.RoundedRectangleBorder(radius=10), padding=13)),
+                            message
+                        ], spacing=8, horizontal_alignment=ft.CrossAxisAlignment.STRETCH)),
+        ], spacing=10, scroll=ft.ScrollMode.AUTO, expand=True,
+            horizontal_alignment=ft.CrossAxisAlignment.STRETCH)]
     )

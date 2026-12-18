@@ -18,7 +18,7 @@ def tampilkan_keranjang(page, pengguna, keranjang):
         "Lanjut ke Checkout", icon=ft.Icons.ARROW_FORWARD,
         on_click=lambda e: page.navigate("/checkout"),
         style=ft.ButtonStyle(bgcolor=MARUN, color="#FFFFFF",
-                             shape=ft.RoundedRectangleBorder(radius=13), padding=15)
+                            shape=ft.RoundedRectangleBorder(radius=10), padding=15)
     )
 
     def rupiah(n):
@@ -37,7 +37,7 @@ def tampilkan_keranjang(page, pengguna, keranjang):
             jumlah_total += jumlah
             image_path = menu_service.ambil_gambar_menu(mid)
             image = ft.Image(src=image_path, width=82, height=72, fit=ft.BoxFit.COVER,
-                             border_radius=12) if image_path else ft.Icon(ft.Icons.RESTAURANT)
+                            border_radius=10) if image_path else ft.Icon(ft.Icons.RESTAURANT)
 
             def change(delta, menu_id=mid):
                 new_value = keranjang.get(menu_id, 0) + delta
@@ -49,7 +49,7 @@ def tampilkan_keranjang(page, pengguna, keranjang):
 
             daftar_item.controls.append(ft.Container(
                 padding=12, border_radius=16, bgcolor="#FFFFFF",
-                border=ft.Border.all(1, "#E8DED3"),
+                border=ft.Border.all(3, "#E8DED3"),
                 content=ft.Row([
                     image,
                     ft.Column([
@@ -60,18 +60,18 @@ def tampilkan_keranjang(page, pengguna, keranjang):
                     ], spacing=5, expand=True),
                     ft.Row([
                         ft.IconButton(ft.Icons.REMOVE_CIRCLE_OUTLINE,
-                                      on_click=lambda e, menu_id=mid: change(-1, menu_id),
-                                      icon_color=MARUN),
+                                    on_click=lambda e, menu_id=mid: change(-1, menu_id),
+                                    icon_color=MARUN),
                         ft.Text(str(jumlah), size=14, weight=ft.FontWeight.BOLD),
                         ft.IconButton(ft.Icons.ADD_CIRCLE_OUTLINE,
-                                      on_click=lambda e, menu_id=mid: change(1, menu_id),
-                                      icon_color=MARUN)
+                                    on_click=lambda e, menu_id=mid: change(1, menu_id),
+                                    icon_color=MARUN)
                     ], spacing=0)
                 ], spacing=10)
             ))
         if not daftar_item.controls:
             daftar_item.controls.append(ft.Container(
-                padding=22, border_radius=16, bgcolor="#FFFFFF",
+                padding=22, border_radius=10, bgcolor="#FFFFFF",
                 content=ft.Text("Keranjang masih kosong. Pilih menu terlebih dahulu.", color=REDUP)
             ))
         ringkasan_jumlah.value = f"Jumlah item  {jumlah_total}"
@@ -93,16 +93,17 @@ def tampilkan_keranjang(page, pengguna, keranjang):
             daftar_item,
             ft.Container(
                 padding=18, border_radius=17, bgcolor="#FFFFFF",
-                border=ft.Border.all(1, "#E8DED3"),
+                border=ft.Border.all(3, "#E8DED3"),
                 content=ft.Column([
                     ft.Text("Ringkasan Pesanan", size=16, weight=ft.FontWeight.BOLD, color=TEKS),
                     ft.Row([ringkasan_jumlah, ft.Container(expand=True)]),
                     ft.Divider(height=1, color="#E8DED3"),
                     ft.Row([ft.Text("Subtotal", color=REDUP), ft.Container(expand=True), subtotal_teks]),
                     tombol_lanjut
-                ], spacing=12)
+                ], spacing=12, horizontal_alignment=ft.CrossAxisAlignment.STRETCH)
             )
-        ], spacing=12, scroll=ft.ScrollMode.AUTO, expand=True)]
+        ], spacing=12, scroll=ft.ScrollMode.AUTO, expand=True,
+            horizontal_alignment=ft.CrossAxisAlignment.STRETCH)]
     )
 
 
