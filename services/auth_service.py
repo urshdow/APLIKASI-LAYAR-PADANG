@@ -5,45 +5,37 @@ from models.user import Pembeli, Penjual
 class AuthService:
 
     def __init__(self):
-        # Hubungkan layanan login dengan layanan yang membaca data pengguna.
-        self.user_service = UserService()
+        self.user_service = UserService()                           # Siapkan layanan untuk memeriksa akun pengguna.
 
-    # FOTO 1: memeriksa kredensial dan membentuk objek Pembeli/Penjual sesuai role akun.
-    def login(self, username, password):
-        # Minta UserService memeriksa username dan password.
-        data_user = self.user_service.login(username, password)
+    def login(self, username, password):                            # Periksa akun dan buat objek Pembeli atau Penjual sesuai role.
+        data_user = self.user_service.login(username, password)     # Minta UserService mencocokkan username dan password.
 
-        # Jika data tidak ditemukan, login gagal dan proses dihentikan.
-        if data_user is None:
+        if data_user is None:                                       # Jika akun tidak ditemukan, login gagal.
             print("Username atau password salah!")
             return None
 
-        # Ambil setiap bagian data dari tuple yang dikembalikan UserService.
-        user_id = data_user[0]
-        nama = data_user[1]
-        username = data_user[2]
-        password = data_user[3]
-        role = data_user[4]
+        user_id = data_user[0]                                      # Ambil ID pengguna.
+        nama = data_user[1]                                         # Ambil nama pengguna.
+        username = data_user[2]                                     # Ambil username pengguna.
+        password = data_user[3]                                     # Ambil password pengguna.
+        role = data_user[4]                                         # Ambil peran pengguna di aplikasi.
 
-        # Buat jenis objek pengguna sesuai perannya di aplikasi.
-        if role == "pembeli":
+        if role == "pembeli":                                       # Jika rolenya pembeli, buat objek Pembeli.
 
             pengguna = Pembeli(
                 nama, username, password, user_id
             )
 
-        elif role == "penjual":
+        elif role == "penjual":                                     # Jika rolenya penjual, buat objek Penjual.
 
             pengguna = Penjual(
                 nama, username, password, user_id
             )
 
-        else:
-            # Tolak login jika role di data bukan salah satu role yang dikenal.
+        else:                                                       # Tolak akun jika rolenya tidak dikenali.
             print("Role pengguna tidak dikenali!")
             return None
 
-        # Beri tahu bahwa login berhasil dan kembalikan objek pengguna.
         print("Login berhasil!")
 
-        return pengguna
+        return pengguna                                             # Kembalikan objek pengguna yang berhasil login.
