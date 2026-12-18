@@ -2,6 +2,8 @@ import flet as ft
 from services.order_service import OrderService
 from services.payment_service import PaymentService
 
+# Halaman pembeli untuk melihat pesanan, tahap pengerjaan, dan total pembayaran.
+
 
 MARUN = "#970909"
 HIJAU = "#27813A"
@@ -10,6 +12,7 @@ TEKS = "#2C2622"
 REDUP = "#81766F"
 
 
+# Bagian utama halaman status pesanan.
 def tampilkan_status_pesanan(page, pengguna):
     order_service = OrderService()
     payment_service = PaymentService()
@@ -18,6 +21,7 @@ def tampilkan_status_pesanan(page, pengguna):
     def rupiah(angka):
         return f"Rp {angka:,}".replace(",", ".")
 
+    # Membuat satu penanda tahap: diterima, diproses, atau selesai.
     def titik(label, aktif, selesai):
         warna = HIJAU if selesai else MARUN if aktif else "#E4E1DE"
         warna_teks = HIJAU if selesai else MARUN if aktif else REDUP
@@ -26,6 +30,7 @@ def tampilkan_status_pesanan(page, pengguna):
             ft.Text(label, size=10, color=warna_teks, text_align=ft.TextAlign.CENTER)
         ], horizontal_alignment=ft.CrossAxisAlignment.CENTER, spacing=4, expand=True)
 
+    # Memuat pesanan dan membuat kartu berisi detail, status, dan total pembayaran.
     def perbarui_pesanan(e=None, update=True):
         daftar_pesanan.controls.clear()
         rows = order_service.ambil_pesanan_pembeli(pengguna)
@@ -100,6 +105,7 @@ def tampilkan_status_pesanan(page, pengguna):
             page.update()
 
     perbarui_pesanan(update=False)
+    # Membuat halaman status pesanan dengan tombol kembali dan perbarui.
     return ft.View(
         route="/status-pesanan", bgcolor=KREM,
         appbar=ft.AppBar(

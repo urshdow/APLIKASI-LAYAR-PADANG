@@ -2,6 +2,8 @@ import flet as ft
 from services.menu_service import MenuService
 from services.order_service import OrderService
 
+# Checkout pembeli: melihat total, memilih metode bayar dan meja, lalu mengirim pesanan.
+
 
 MARUN = "#970909"
 HIJAU = "#27813A"
@@ -10,6 +12,7 @@ TEKS = "#2C2622"
 REDUP = "#81766F"
 
 
+# Bagian utama halaman checkout.
 def tampilkan_checkout(page, pengguna, keranjang):
     menu_service = MenuService()
     order_service = OrderService()
@@ -25,6 +28,7 @@ def tampilkan_checkout(page, pengguna, keranjang):
         options=[ft.DropdownOption(key=str(m[0]), text=f"Meja {m[1]}") for m in meja_tersedia]
     )
 
+    # Memuat ulang daftar nomor meja yang masih kosong.
     def perbarui_meja(e=None):
         tersedia = order_service.ambil_meja_tersedia()
         pilihan_meja.options = [
@@ -50,6 +54,7 @@ def tampilkan_checkout(page, pengguna, keranjang):
     def rupiah(n):
         return f"Rp {n:,}".replace(",", ".")
 
+    # Panel QRIS muncul jika pembeli memilih pembayaran dengan QRIS.
     qris_panel = ft.Container(
         visible=False, padding=16, border_radius=16, bgcolor="#FFFFFF",
         border=ft.Border.all(1, "#E8DED3"),
@@ -64,6 +69,7 @@ def tampilkan_checkout(page, pengguna, keranjang):
     indikator_tunai = ft.Icon(ft.Icons.RADIO_BUTTON_CHECKED, color=MARUN)
     indikator_qris = ft.Icon(ft.Icons.RADIO_BUTTON_UNCHECKED, color=REDUP)
 
+    # Menyimpan pilihan tunai atau QRIS dan memperbarui tampilannya.
     def pilih_metode(nama):
         metode["value"] = nama
         kartu_tunai.border = ft.Border.all(2, MARUN if nama == "tunai" else "#E8DED3")
@@ -110,6 +116,7 @@ def tampilkan_checkout(page, pengguna, keranjang):
                             shape=ft.RoundedRectangleBorder(radius=13), padding=14)
     )
 
+    # Memeriksa keranjang dan meja, membuat pesanan, lalu membuka status pesanan.
     def konfirmasi(e):
         if not keranjang:
             status.value = "Keranjang kosong."
@@ -138,6 +145,7 @@ def tampilkan_checkout(page, pengguna, keranjang):
 
     tombol_buat.on_click = konfirmasi
 
+    # Menampilkan ringkasan, total, pilihan bayar, nomor meja, dan tombol konfirmasi.
     return ft.View(
         route="/checkout", bgcolor=KREM,
         appbar=ft.AppBar(title=ft.Text("Halo, " + pengguna.nama, color=TEKS), bgcolor=KREM),

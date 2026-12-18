@@ -7,6 +7,7 @@ class AuthService:
     def __init__(self):
         self.user_service = UserService()
 
+    # FOTO 1: memeriksa kredensial dan membentuk objek Pembeli/Penjual sesuai role akun.
     def login(self, username, password):
 
         data_user = self.user_service.login(username, password)

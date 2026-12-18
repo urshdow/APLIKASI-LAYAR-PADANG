@@ -6,6 +6,7 @@ class OrderService:
     def __init__(self):
         self.db = Database()
 
+    # FOTO 5: mengambil nomor meja yang berstatus kosong untuk pilihan checkout.
     def ambil_meja_tersedia(self):
         data = self.db.baca_data()
         if self.db.sinkronkan_status_meja(data):
@@ -13,6 +14,7 @@ class OrderService:
         return [(m["id"], m["nomor_meja"], m["status"])
                 for m in data["tables"] if m["status"] == "kosong"]
 
+    # FOTO 5: validasi meja/stok, menghitung total, menyimpan pesanan dan metode bayar, lalu menandai meja terisi.
     def buat_pesanan(self, pengguna, table_id, keranjang, metode_pembayaran="tunai"):
         if pengguna is None or pengguna.role != "pembeli":
             print("Hanya pembeli yang boleh membuat pesanan!")
@@ -129,6 +131,7 @@ class OrderService:
                 for o in data["orders"] if o["user_id"] in users]
         return sorted(rows, reverse=True, key=lambda row: row[0])
 
+    # FOTO 6: mengambil daftar pesanan milik pembeli untuk halaman status pesanan.
     def ambil_pesanan_pembeli(self, pengguna):
         if pengguna is None or pengguna.role != "pembeli":
             print("Akses ditolak! Hanya pembeli yang boleh melihat riwayat pesanan.")
@@ -149,6 +152,7 @@ class OrderService:
         return [(menus[d["menu_id"]]["nama_menu"], d["jumlah"], d["subtotal"])
                 for d in data["order_details"] if d["order_id"] == order_id and d["menu_id"] in menus]
 
+    # FOTO 6: mengambil nama menu, jumlah, dan subtotal untuk kartu status pesanan.
     def ambil_detail_pesanan_pembeli(self, pengguna, order_id):
         if pengguna is None or pengguna.role != "pembeli":
             return []

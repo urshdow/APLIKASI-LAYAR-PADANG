@@ -1,6 +1,8 @@
 import flet as ft
 from services.menu_service import MenuService
 
+# Halaman pembeli untuk mencari menu, memilih kategori, mengatur jumlah, dan membuka keranjang.
+
 
 MARUN = "#970909"
 KREM = "#F8F5EF"
@@ -16,6 +18,7 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
 
     kategori = ["Semua"] + sorted({str(item[4]).strip() for item in semua_menu if item[4]})
 
+    # Memperbarui jumlah item yang tampil pada tombol keranjang.
     def perbarui_keranjang():
         tombol_keranjang.content = (f"Lihat Keranjang  ·  {sum(keranjang.values())} item")
         page.update()
@@ -24,6 +27,7 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
         kategori_aktif["nilai"] = value
         render_menu()
 
+    # Mencari menu sesuai teks pencarian dan kategori yang dipilih.
     def render_menu(e=None, update=True):
         daftar_kartu.controls.clear()
         query = (pencarian.value or "").strip().lower()
@@ -54,6 +58,7 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
                 content=gambar_kontrol
             )
 
+            # Tombol tambah/kurangi jumlah; jumlah tidak boleh melebihi stok.
             def ubah_jumlah(delta, id_menu=menu_id):
                 nilai = keranjang.get(id_menu, 0) + delta
                 batas = menu_service.ambil_stok_menu(id_menu)
@@ -66,6 +71,7 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
                 render_menu()
                 perbarui_keranjang()
 
+            # Kartu menampilkan gambar, kategori, stok, nama, harga, dan tombol jumlah.
             daftar_kartu.controls.append(ft.Container(
                 padding=5, border=ft.Border.all(3, "#E8DED3"),
                 border_radius=10, bgcolor="#FFFFFF",
@@ -99,6 +105,7 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
         if update:
             page.update()
 
+    # Kotak pencarian; daftar menu diperbarui saat teks berubah.
     pencarian = ft.TextField(
         hint_text="Cari menu makanan...", prefix_icon=ft.Icons.SEARCH,
         border_radius=10, bgcolor="#FFFFFF", border_color="#E8DED3",
@@ -107,6 +114,7 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
 
     chips = ft.Row(spacing=8, scroll=ft.ScrollMode.AUTO)
 
+    # Membuat tombol kategori dan menandai kategori yang dipilih.
     def render_kategori():
         chips.controls.clear()
         for kat in kategori:
@@ -137,6 +145,7 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
     render_kategori()
     render_menu(update=False)
 
+    # Tombol untuk membuka keranjang dan melihat jumlah item pilihan.
     tombol_keranjang = ft.FloatingActionButton(
         content="Lihat Keranjang  ·  " + str(sum(keranjang.values())) + " item",
         icon=ft.Icons.SHOPPING_BAG_OUTLINED,
@@ -149,6 +158,7 @@ def tampilkan_beranda_user(page, pengguna, keranjang, logout):
     render_kategori()
     render_menu(update=False)
 
+    # Menyusun halaman pembeli, termasuk tombol riwayat, keluar, pencarian, kategori, dan daftar menu.
     return ft.View(
         route="/pembeli",
         floating_action_button=tombol_keranjang,
